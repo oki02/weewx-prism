@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "generated": 1784116800,
+  "extended": true,
+  "sun": {
+    "rise": 1784085877, "set": 1784142148,
+    "transit": 1784114030,
+    "civil_dawn": 1784083472,
+    "civil_dusk": 1784144543,
+    "altitude": 62.1,
+    "azimuth": 203.4,
+    "equinox_vernal": 1805574272, "solstice_summer": 1813587050,
+    "equinox_autumnal": 1790121909, "solstice_winter": 1797886199,
+    "daylight_s": 56270
+  },
+  "moon": {
+    "phase": "New",
+    "phase_index": 0,
+    "fullness": 2,
+    "rise": 1784089125, "set": 1784145733,
+    "next_full": 1785335737, "next_new": 1786556199
+  }
+}

@@ -1,0 +1,21 @@
+#encoding UTF-8
+#set $iv = int($Extras.get('update_interval_min', 5))
+#set $units_line = $gettext('llms_units') % ', '.join([str($unit.label.outTemp).strip(), str($unit.label.barometer).strip(), str($unit.label.windSpeed).strip(), str($unit.label.rain).strip(), str($unit.label.radiation).strip()])
+#set $upd = $gettext('every_minute') if $iv == 1 else $gettext('every_n_minutes') % $iv
+# $Extras.station_name
+
+> $gettext('llms_intro') $station.location (${'%.0f' % $station.altitude.meter.raw} $gettext('llms_altitude') $Extras.hardware). $gettext('llms_since') $Extras.data_since, $gettext('llms_update') $upd. $gettext('llms_powered')
+
+\## $gettext('llms_current_h')
+- [$gettext('llms_now_md')]($Extras.station_url/v2/now.md): $gettext('llms_now_md_desc')
+- [$gettext('llms_current')$Extras.schema_version)]($Extras.station_url/v2/current.json): $gettext('llms_current_desc')
+- [$gettext('llms_day')]($Extras.station_url/v2/day.json): $gettext('llms_day_desc')
+#if $Extras.get('smart_home_api')
+
+\## $gettext('llms_stable_h')
+- [$Extras.smart_home_api.lstrip('/')]($Extras.station_url$Extras.smart_home_api): $gettext('llms_stable_desc')
+#end if
+
+\## $gettext('llms_notes_h')
+- $units_line
+- $gettext('llms_times')

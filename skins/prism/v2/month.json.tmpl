@@ -1,0 +1,10 @@
+#encoding UTF-8
+## /v2/month.json — last 31 days, means per 3 h, rain per day.
+#include "v2/series.inc"
+#set $sp = $span($day_delta=31)
+{
+$head($sp, 10800, 86400)
+  "series": {
+$short_series($sp, 10800, 'day')
+  }
+}

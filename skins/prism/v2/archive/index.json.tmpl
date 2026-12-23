@@ -1,0 +1,13 @@
+#encoding UTF-8
+## /v2/archive/index.json — available years/months for the archive page.
+#set $yrs = [y for y in $alltime.years() if y.outTemp.has_data]
+{
+  "schema_version": $Extras.schema_version,
+  "generated": $current.dateTime.raw,
+  "years": [
+#for $i, $yr in enumerate($yrs)
+#set $ms = [m.start.format('%m') for m in $yr.months if m.outTemp.has_data]
+    {"year": "$yr.start.format('%Y')", "months": [#echo ', '.join('"%s"' % m for m in $ms)#]}#if $i < len($yrs) - 1 then ',' else ''#
+#end for
+  ]
+}

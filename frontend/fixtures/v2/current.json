@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "generated": 1784116800,
+  "station": {
+    "name": "Example Weather Station",
+    "location": "Exampleton",
+    "latitude": 47.8000,
+    "longitude": 13.0400,
+    "altitude_m": 430,
+    "hardware": "Ecowitt GW1000 (WS69)",
+    "data_since": "2025-01-01",
+    "archive_interval_s": 300
+  },
+  "units": {
+    "temperature": "°C",
+    "humidity": "%",
+    "pressure": "hPa",
+    "speed": "km/h",
+    "direction": "°",
+    "rain": "mm",
+    "rain_rate": "mm/h",
+    "radiation": "W/m²",
+    "uv": "",
+    "et": "mm",
+    "altitude": "m"
+  },
+  "current": {
+    "outTemp": 36.1,
+    "appTemp": 38.1,
+    "windchill": 36.1,
+    "heatindex": 40.1,
+    "dewpoint": 21.2,
+    "outHumidity": 42,
+    "barometer": 1020.3,
+    "windSpeed": 11.5,
+    "windGust": 22.0,
+    "windDir": 202,
+    "windDirText": "SSW",
+    "rainRate": 0.0,
+    "radiation": 667,
+    "maxSolarRad": null,
+    "radiationMax30m": 775,
+    "UV": 6.3,
+    "cloudbase": null
+  },
+  "trend": {
+    "time_delta_s": 10800,
+    "outTemp": 3.1,
+    "outHumidity": -13,
+    "barometer": -0.6
+  },
+  "today": {
+    "outTemp": { "min": 23.2, "min_time": 1784077200, "max": 36.4, "max_time": 1784116500 },
+    "appTemp": { "min": 25.4, "min_time": 1784077200, "max": 38.5, "max_time": 1784114100 },
+    "windchill": { "min": 23.2, "min_time": 1784077200, "max": 36.4, "max_time": 1784116500 },
+    "heatindex": { "min": 23.9, "min_time": 1784077200, "max": 41.9, "max_time": 1784114700 },
+    "dewpoint": { "min": 20.8, "min_time": 1784077800, "max": 23.5, "max_time": 1784103300 },
+    "outHumidity": { "min": 42, "min_time": 1784115900, "max": 88, "max_time": 1784074200 },
+    "barometer": { "min": 1020.1, "min_time": 1784115900, "max": 1022.2, "max_time": 1784068800 },
+    "UV": { "min": 0.0, "min_time": 1784066700, "max": 7.6, "max_time": 1784110200 },
+    "radiation": { "min": 0, "min_time": 1784066700, "max": 803, "max_time": 1784110200 },
+    "cloudbase": { "min": null, "min_time": null, "max": null, "max_time": null },
+    "wind": {
+      "avg": 10.2,
+      "max": 25.2, "max_time": 1784115000,
+      "max_dir": 215
+    },
+    "rain": { "sum": 0.0 },
+    "rainRate": { "max": 0.0, "max_time": 1784066700 },
+    "ET": { "sum": 0.00, "max": null, "max_time": null }
+  },
+  "last_rain": 1784044500,
+  "year_ago": {
+    "date": "2025-07-15",
+    "outTemp": { "min": 14.5, "max": 27.2 },
+    "outHumidity": { "min": 41, "max": 89 },
+    "barometer": { "min": 1015.2, "max": 1022.1 },
+    "dewpoint": { "min": 11.8, "max": 22.2 },
+    "rain": { "sum": 0.0 }
+  },
+  "almanac": {
+    "sunrise": 1784085877,
+    "sunset": 1784142148,
+    "moon_fullness": 2,
+    "moonrise": 1784089125,
+    "moonset": 1784145733
+  }
+}

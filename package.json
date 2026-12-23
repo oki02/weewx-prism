@@ -1,0 +1,40 @@
+{
+  "name": "weewx-prism",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Prism: a data-only weewx skin plus a fast static glass-design website for your weather station",
+  "scripts": {
+    "dev": "vite",
+    "build:www": "vite build",
+    "build": "vite build && rm -rf dist && python3 bin/user/prism_site.py build --www skins/prism/www --site \"${SITE_DIR:-site}/site.config.json\" --out dist --base \"${BASE_PATH:-/}\" --data-root \"${DATA_ROOT:-./}\"",
+    "preview": "vite preview",
+    "weewx": "docker compose run --rm --build weewx",
+    "fixtures": "node scripts/sync-fixtures.mjs",
+    "validate": "node scripts/validate-data.mjs test/output",
+    "contrast": "node scripts/contrast.mjs",
+    "test:build": "BASE_PATH=/beta/ DATA_ROOT=/ NOINDEX=1 npm run build",
+    "test:e2e": "playwright test",
+    "test": "npm run build:www && npm run weewx && npm run validate && npm run fixtures && npm run test:build && npm run test:e2e",
+    "test:de": "npm run build:www && PRISM_LANG=de npm run weewx && npm run validate && SITE_DIR=examples/de npm run test:build && SITE_DIR=examples/de npm run test:e2e",
+    "deploy": "./scripts/deploy.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "apexcharts": "^4.7.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "vite": "^8.4.4"
+  },
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oki02/weewx-prism.git"
+  }
+}

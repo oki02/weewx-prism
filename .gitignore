@@ -1,0 +1,21 @@
+node_modules/
+dist/
+test/output/
+test/results/
+test/report/
+.DS_Store
+
+# Extension, checked out next to the repo in CI
+/weewx-climate-extremes/
+
+# Your own site configuration, if you keep it inside this folder
+/sites/
+
+# Output of a test with a real database backup (never commit)
+test/output-real/
+
+# Prebuilt website (vite build) – part of the release zip, not of the repo
+skins/prism/www/
+
+# Release package (scripts/package-release.sh)
+/release/

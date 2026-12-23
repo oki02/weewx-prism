@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{t.stats.title}}</title>
+  <meta name="description" content="{{t.stats.description}}">
+  <!-- @head -->
+  <script type="module" src="/src/pages/statistik.js"></script>
+</head>
+<body class="is-loading">
+  <!-- @nav -->
+  <main class="app app--page">
+    <header class="topbar">
+      <h1>{{t.stats.h1}}</h1>
+      <p class="updated" id="updated" aria-live="polite">{{t.common.loading}}</p>
+    </header>
+    <section aria-labelledby="h-climate" class="block">
+      <h2 id="h-climate">{{t.stats.h_climate}}</h2>
+      <div class="glass table-wrap" id="climate" data-testid="climate"></div>
+      <div id="climate-chart-wrap"><wx-chart id="chart-climate"></wx-chart></div>
+    </section>
+    <section aria-labelledby="h-hitze" id="hitze" class="block">
+      <h2 id="h-hitze">{{t.stats.h_heat}}</h2>
+      <div id="heat" data-testid="heat"></div>
+    </section>
+    <section aria-labelledby="h-records" class="block">
+      <h2 id="h-records">{{t.stats.h_records}}</h2>
+      <div class="glass table-wrap" id="records" data-testid="records"></div>
+    </section>
+    <details class="glass about" id="definitions"><summary>{{t.stats.definitions}}</summary><dl id="defs" class="lexikon"></dl></details>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

@@ -1,0 +1,17 @@
+#encoding UTF-8
+## /v2/yesterday.json — yesterday's calendar day (00–24 h).
+#include "v2/series.inc"
+#set $iv = int($Extras.day_interval)
+#set $riv = int($Extras.day_rain_interval)
+#set $sp = $yesterday
+{
+$head($sp, $iv, $riv)
+  "summary": {
+    "outTemp_min": $n($sp.outTemp.min), "outTemp_min_time": $t($sp.outTemp.mintime),
+    "outTemp_max": $n($sp.outTemp.max), "outTemp_max_time": $t($sp.outTemp.maxtime),
+    "rain": $n($sp.rain.sum), "wind_max": $n($sp.wind.max), "wind_max_time": $t($sp.wind.maxtime)
+  },
+  "series": {
+$short_series($sp, $iv, $riv)
+  }
+}

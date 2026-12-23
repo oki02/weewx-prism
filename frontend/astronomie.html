@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{t.almanac.title}}</title>
+  <meta name="description" content="{{t.almanac.description}}">
+  <!-- @head -->
+  <script type="module" src="/src/pages/astronomie.js"></script>
+</head>
+<body class="is-loading">
+  <!-- @nav -->
+  <main class="app app--page">
+    <header class="topbar">
+      <h1>{{t.almanac.h1}}</h1>
+      <p class="updated" id="updated" aria-live="polite">{{t.common.loading}}</p>
+    </header>
+    <div class="tiles tiles--wide" id="astro" data-testid="astro"></div>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

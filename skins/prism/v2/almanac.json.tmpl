@@ -1,0 +1,29 @@
+#encoding UTF-8
+## /v2/almanac.json — sun, moon, seasons (pyephem recommended for moon/twilight).
+#include "v2/helpers.inc"
+#set $ts = lambda v: 'null' if (v is None or getattr(v, 'raw', None) is None) else str(int(v.raw))
+{
+  "schema_version": $Extras.schema_version,
+  "generated": $current.dateTime.raw,
+  "extended": #if $almanac.hasExtras then 'true' else 'false'#,
+  "sun": {
+    "rise": $ts($almanac.sunrise), "set": $ts($almanac.sunset),
+#if $almanac.hasExtras
+    "transit": $ts($almanac.sun.transit),
+    "civil_dawn": $ts($almanac(horizon=-6).sun(use_center=1).rise),
+    "civil_dusk": $ts($almanac(horizon=-6).sun(use_center=1).set),
+    "altitude": ${'%.1f' % $almanac.sun.alt},
+    "azimuth": ${'%.1f' % $almanac.sun.az},
+    "equinox_vernal": $ts($almanac.next_vernal_equinox), "solstice_summer": $ts($almanac.next_summer_solstice),
+    "equinox_autumnal": $ts($almanac.next_autumnal_equinox), "solstice_winter": $ts($almanac.next_winter_solstice),
+#end if
+    "daylight_s": #if $almanac.sunrise.raw and $almanac.sunset.raw then str(int($almanac.sunset.raw - $almanac.sunrise.raw)) else 'null'#
+  },
+  "moon": {
+    "phase": $s($almanac.moon_phase),
+    "phase_index": $almanac.moon_index,
+    "fullness": $almanac.moon_fullness#if $almanac.hasExtras#,
+    "rise": $ts($almanac.moon.rise), "set": $ts($almanac.moon.set),
+    "next_full": $ts($almanac.next_full_moon), "next_new": $ts($almanac.next_new_moon)#end if#
+  }
+}

@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # en: example site (site/), de: German example (examples/de) – same tests, other UI language
+        lang: [en, de]
+    steps:
+      - uses: actions/checkout@v4
+      # Required weewx extension (heat statistics, last rain)
+      - uses: actions/checkout@v4
+        with:
+          repository: oki02/weewx-climate-extremes
+          path: weewx-climate-extremes
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+        if: matrix.lang == 'en'
+        env: { CI: "true", CLIMATE_EXTREMES: "${{ github.workspace }}/weewx-climate-extremes" }
+      - run: npm run test:de
+        if: matrix.lang == 'de'
+        env: { CI: "true", CLIMATE_EXTREMES: "${{ github.workspace }}/weewx-climate-extremes" }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-report-${{ matrix.lang }}
+          path: |
+            test/report
+            test/results

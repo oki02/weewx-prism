@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/oki02/weewx-prism/main/docs/schema/archive.schema.json",
+  "title": "/v2/archive/index.json, /v2/archive/YYYY.json, /v2/archive/YYYY-MM.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "generated",
+        "years"
+      ],
+      "properties": {
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "year",
+              "months"
+            ],
+            "properties": {
+              "year": {
+                "type": "string",
+                "pattern": "^[0-9]{4}$"
+              },
+              "months": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^(0[1-9]|1[0-2])$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "period",
+        "summary",
+        "months"
+      ],
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "summary": {
+          "type": "object",
+          "required": [
+            "outTemp_avg",
+            "outTemp_max",
+            "outTemp_min",
+            "rain"
+          ]
+        },
+        "months": {
+          "type": "array",
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "required": [
+              "month",
+              "has_data",
+              "outTemp_avg",
+              "rain"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "period",
+        "summary",
+        "days"
+      ],
+      "properties": {
+        "period": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "summary": {
+          "type": "object",
+          "required": [
+            "outTemp_avg",
+            "outTemp_max",
+            "outTemp_min",
+            "rain"
+          ]
+        },
+        "days": {
+          "type": "array",
+          "minItems": 28,
+          "maxItems": 31,
+          "items": {
+            "type": "object",
+            "required": [
+              "date",
+              "outTemp_avg",
+              "outTemp_max",
+              "outTemp_min",
+              "rain"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

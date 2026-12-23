@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "period": "2026",
+  "summary": {
+    "outTemp_avg": 8.0, "outTemp_max": 36.8, "outTemp_max_time": 1784033700,
+    "outTemp_min": -11.4, "outTemp_min_time": 1770428400,
+    "rain": 60.7, "wind_max": 28.4, "wind_max_time": 1770212100
+  },
+  "months": [
+    {"month": "2026-01", "has_data": true, "outTemp_avg": -1.5, "outTemp_max": 8.0, "outTemp_min": -11.2, "rain": 7.2, "wind_max": 28.1, "frost_days": 31, "summer_days": 0, "hot_days": 0, "rain_days": 3},
+    {"month": "2026-02", "has_data": true, "outTemp_avg": -1.2, "outTemp_max": 9.7, "outTemp_min": -11.4, "rain": 7.2, "wind_max": 28.4, "frost_days": 28, "summer_days": 0, "hot_days": 0, "rain_days": 3},
+    {"month": "2026-03", "has_data": true, "outTemp_avg": 2.5, "outTemp_max": 13.2, "outTemp_min": -8.9, "rain": 7.2, "wind_max": 28.4, "frost_days": 31, "summer_days": 0, "hot_days": 0, "rain_days": 3},
+    {"month": "2026-04", "has_data": true, "outTemp_avg": 8.3, "outTemp_max": 19.7, "outTemp_min": -1.8, "rain": 7.2, "wind_max": 28.4, "frost_days": 6, "summer_days": 0, "hot_days": 0, "rain_days": 3},
+    {"month": "2026-05", "has_data": true, "outTemp_avg": 14.4, "outTemp_max": 25.7, "outTemp_min": 2.4, "rain": 7.2, "wind_max": 28.4, "frost_days": 0, "summer_days": 5, "hot_days": 0, "rain_days": 3},
+    {"month": "2026-06", "has_data": true, "outTemp_avg": 18.0, "outTemp_max": 27.9, "outTemp_min": 7.4, "rain": 7.2, "wind_max": 28.1, "frost_days": 0, "summer_days": 14, "hot_days": 0, "rain_days": 3},
+    {"month": "2026-07", "has_data": true, "outTemp_avg": 22.7, "outTemp_max": 36.8, "outTemp_min": 11.0, "rain": 17.5, "wind_max": 28.1, "frost_days": 0, "summer_days": 14, "hot_days": 4, "rain_days": 2},
+    {"month": "2026-08", "has_data": false, "outTemp_avg": null, "outTemp_max": null, "outTemp_min": null, "rain": null, "wind_max": null, "frost_days": null, "summer_days": null, "hot_days": null, "rain_days": null},
+    {"month": "2026-09", "has_data": false, "outTemp_avg": null, "outTemp_max": null, "outTemp_min": null, "rain": null, "wind_max": null, "frost_days": null, "summer_days": null, "hot_days": null, "rain_days": null},
+    {"month": "2026-10", "has_data": false, "outTemp_avg": null, "outTemp_max": null, "outTemp_min": null, "rain": null, "wind_max": null, "frost_days": null, "summer_days": null, "hot_days": null, "rain_days": null},
+    {"month": "2026-11", "has_data": false, "outTemp_avg": null, "outTemp_max": null, "outTemp_min": null, "rain": null, "wind_max": null, "frost_days": null, "summer_days": null, "hot_days": null, "rain_days": null},
+    {"month": "2026-12", "has_data": false, "outTemp_avg": null, "outTemp_max": null, "outTemp_min": null, "rain": null, "wind_max": null, "frost_days": null, "summer_days": null, "hot_days": null, "rain_days": null}
+  ]
+}

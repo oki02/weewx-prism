@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{t.home.title}}</title>
+  <meta name="description" content="{{texts.description}}">
+  <!-- @head -->
+  <script type="module" src="/src/pages/home.js"></script>
+</head>
+<body class="is-loading">
+  <!-- @nav -->
+  <main class="app">
+    <header class="topbar">
+      <h1>{{t.home.h1}}</h1>
+      <p class="updated" id="updated" aria-live="polite">{{t.common.loading}}</p>
+    </header>
+
+    <div class="hero-row">
+      <wx-hero class="glass glass--strong">
+        <noscript>
+          <p>{{t.home.noscript}}</p>
+        </noscript>
+      </wx-hero>
+<!-- @if features.webcam.enabled -->
+      <figure class="hero-cam glass" id="hero-cam" hidden data-testid="hero-cam">
+        <a href="./webcam.html" data-cam-zoom aria-label="{{t.home.cam_zoom}}"><picture>
+          <!-- LCP on desktop: the image is in the HTML (the browser loads it at once), only from 900 px (hidden on mobile) -->
+          <source media="(min-width: 900px)" srcset="{{features.webcam.srcset}}" sizes="(min-width: 1200px) 652px, calc(58.33vw - 48px)">
+          <img alt="{{t.home.cam_alt}}" width="1920" height="1080" decoding="async" fetchpriority="high"
+            onload="this.dataset.camState='load'" onerror="this.dataset.camState='error'"
+            src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+        </picture></a>
+        <figcaption><span id="hero-cam-time">{{t.home.webcam}}</span> · <a href="./webcam.html#zeitraffer">{{t.home.timelapse}}</a></figcaption>
+      </figure>
+<!-- @endif -->
+    </div>
+
+    <div class="col">
+      <p class="notice glass" id="heatwave" hidden data-testid="heatwave"></p>
+<!-- @if features.webcam.enabled -->
+      <details class="glass card" id="webcam-card" hidden>
+        <summary>{{t.home.webcam}}</summary>
+        <a href="./webcam.html" data-cam-zoom class="cam-zoom" aria-label="{{t.home.cam_zoom}}"><img id="home-cam" alt="{{t.home.cam_alt}}" width="1920" height="1080" loading="lazy" decoding="async"></a>
+        <p><a href="./webcam.html#zeitraffer">{{t.home.timelapse_more}}</a></p>
+      </details>
+<!-- @endif -->
+      <section aria-labelledby="h-tiles">
+        <h2 id="h-tiles">{{t.home.tiles_h}}</h2>
+        <div class="tiles" id="tiles"></div>
+        <p class="more"><a href="./verlauf.html#woche">{{t.home.history_more}}</a></p>
+      </section>
+    </div>
+
+
+    <dialog class="chart-dialog glass glass--strong" id="chart-dialog" aria-labelledby="chart-dialog-title">
+      <header class="chart-dialog__head">
+        <h2 id="chart-dialog-title">{{t.common.history}}</h2>
+        <button type="button" class="icon-btn" data-close aria-label="{{t.common.close}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <p class="chart-dialog__sub">{{t.home.dialog_sub}}</p>
+      <div class="chart-dialog__body" id="chart-dialog-body"></div>
+      <p class="more"><a href="./verlauf.html#woche">{{t.home.dialog_more}}</a></p>
+    </dialog>
+
+    <section class="home-stats" aria-labelledby="h-stats">
+      <h2 id="h-stats">{{t.home.stats_h}}</h2>
+      <div class="home-stats__grid">
+        <section class="glass card" aria-labelledby="h-yearago" id="year-ago" data-testid="year-ago">
+        <h2 id="h-yearago">{{t.home.year_ago}}</h2>
+        <div id="year-ago-body"></div>
+        </section>
+        <div class="glass table-wrap" id="home-climate" data-testid="home-climate"></div>
+        <div class="glass table-wrap" id="home-records" data-testid="home-records"></div>
+      </div>
+      <p class="more"><a href="./statistik.html">{{t.home.stats_more}}</a></p>
+    </section>
+
+    <article class="about glass" aria-labelledby="h-about">
+      <h2 id="h-about">{{t.home.about_h}}</h2>
+      <p>{{texts.about}}</p>
+<!-- @if texts.about_measurements -->
+      <p>{{texts.about_measurements}}</p>
+<!-- @endif -->
+      <p>{{t.home.open_data}} <a href="/v2/current.json">/v2/current.json</a>,
+        <a href="/v2/now.md">{{t.home.text_summary}}</a><!-- @if features.smart_home_api -->, {{t.home.smart_home_api}} <a href="{{features.smart_home_api}}">{{features.smart_home_api}}</a><!-- @endif -->
+        · <a href="/llms.txt">llms.txt</a></p>
+    </article>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

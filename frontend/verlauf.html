@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{t.history.title}}</title>
+  <meta name="description" content="{{t.history.description}}">
+  <!-- @head -->
+  <script type="module" src="/src/pages/verlauf.js"></script>
+</head>
+<body class="is-loading">
+  <!-- @nav -->
+  <main class="app app--page">
+    <header class="topbar">
+      <h1>{{t.history.h1}}</h1>
+      <p class="updated" id="updated" aria-live="polite">{{t.common.loading}}</p>
+    </header>
+    <!-- The hash names (#heute, #woche …) stay the same in every language, so links keep working -->
+    <div class="tabs glass" role="tablist" aria-label="{{t.history.period}}" id="tabs">
+      <a role="tab" href="#heute" data-period="heute">{{t.history.today}}</a>
+      <a role="tab" href="#gestern" data-period="gestern">{{t.history.yesterday}}</a>
+      <a role="tab" href="#woche" data-period="woche">{{t.history.week}}</a>
+      <a role="tab" href="#monat" data-period="monat">{{t.history.month}}</a>
+      <a role="tab" href="#jahr" data-period="jahr">{{t.history.year}}</a>
+    </div>
+    <section aria-live="polite" class="summary" id="summary" data-testid="summary"></section>
+    <div class="charts charts--grid" id="charts"></div>
+    <dialog class="chart-dialog chart-dialog--full glass glass--strong" id="chart-dialog" aria-labelledby="chart-dialog-title">
+      <header class="chart-dialog__head">
+        <h2 id="chart-dialog-title">{{t.common.history}}</h2>
+        <button type="button" class="icon-btn" data-close aria-label="{{t.common.close}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <p class="chart-dialog__sub" id="chart-dialog-sub"></p>
+      <div class="chart-dialog__body" id="chart-dialog-body"></div>
+    </dialog>
+    <noscript><p class="about glass">{{t.history.noscript}}</p></noscript>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

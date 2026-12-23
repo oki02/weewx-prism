@@ -1,0 +1,12 @@
+# Example Weather Station
+
+> Private weather station in Exampleton (430 m above sea level, hardware: Ecowitt GW1000 (WS69)). Readings since 2025-01-01, updated every minute. Powered by WeeWX.
+
+## Current data
+- [Current values (Markdown)](https://weather.example.com/v2/now.md): temperature, humidity, pressure, wind, rain, UV, radiation incl. today's min/max
+- [Current values (JSON, schema v1)](https://weather.example.com/v2/current.json): real numbers, null for missing values, Unix timestamps
+- [Last 24 hours (JSON)](https://weather.example.com/v2/day.json): time series [[unix, value], ...]
+
+## Notes
+- Units: °C, hPa, km/h, mm, W/m²; listed under "units" in each JSON file.
+- Times in the JSON: Unix seconds (UTC); the website shows the station's local time.

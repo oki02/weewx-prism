@@ -1,0 +1,97 @@
+#encoding UTF-8
+## /v2/current.json — current values for the frontend.
+## Schema: docs/DATA-SCHEMA.md (schema_version 1). Numbers are real JSON numbers,
+## missing values are JSON null. Only add fields, never rename/remove them.
+#include "v2/helpers.inc"
+{
+  "schema_version": $Extras.schema_version,
+  "generated": $current.dateTime.raw,
+  "station": {
+    "name": $s($Extras.station_name),
+    "location": $s($station.location),
+    "latitude": ${'%.4f' % $station.stn_info.latitude_f},
+    "longitude": ${'%.4f' % $station.stn_info.longitude_f},
+    "altitude_m": ${'%.0f' % $station.altitude.meter.raw},
+    "hardware": $s($Extras.hardware),
+    "data_since": $s($Extras.data_since),
+    "archive_interval_s": ${int(round($current.interval.raw * 60))}
+  },
+  "units": {
+    "temperature": $s($unit.label.outTemp.strip()),
+    "humidity": $s($unit.label.outHumidity.strip()),
+    "pressure": $s($unit.label.barometer.strip()),
+    "speed": $s($unit.label.windSpeed.strip()),
+    "direction": $s($unit.label.windDir.strip()),
+    "rain": $s($unit.label.rain.strip()),
+    "rain_rate": $s($unit.label.rainRate.strip()),
+    "radiation": $s($unit.label.radiation.strip()),
+    "uv": "",
+    "et": $s($unit.label.ET.strip()),
+    "altitude": $s('m' if 'meter' in $unit.label.cloudbase else 'ft' if 'feet' in $unit.label.cloudbase else $unit.label.cloudbase.strip())
+  },
+  "current": {
+    "outTemp": $n($current.outTemp),
+    "appTemp": $n($current.appTemp),
+    "windchill": $n($current.windchill),
+    "heatindex": $n($current.heatindex),
+    "dewpoint": $n($current.dewpoint),
+    "outHumidity": $n($current.outHumidity, '%.0f'),
+    "barometer": $n($current.barometer),
+    "windSpeed": $n($current.windSpeed),
+    "windGust": $n($current.windGust),
+    "windDir": $n($current.windDir, '%.0f'),
+    "windDirText": $s($current.windDir.ordinal_compass if $current.windDir.raw is not None else None),
+    "rainRate": $n($current.rainRate, '%.1f'),
+    "radiation": $n($current.radiation, '%.0f'),
+    "maxSolarRad": $n($current.maxSolarRad, '%.0f'),
+    "radiationMax30m": $n($span($time_delta=1800).radiation.max, '%.0f'),
+    "UV": $n($current.UV),
+    "cloudbase": $n($current.cloudbase, '%.0f')
+  },
+  "trend": {
+    "time_delta_s": $trend.time_delta.raw,
+    "outTemp": $n($trend.outTemp),
+    "outHumidity": $n($trend.outHumidity, '%.0f'),
+    "barometer": $n($trend.barometer)
+  },
+  "today": {
+## Min/max with time for every quantity (for the tiles of the home page)
+#set $mm = [('outTemp', '%.1f'), ('appTemp', '%.1f'), ('windchill', '%.1f'), ('heatindex', '%.1f'), ('dewpoint', '%.1f'), ('outHumidity', '%.0f'), ('barometer', '%.1f'), ('UV', '%.1f'), ('radiation', '%.0f'), ('cloudbase', '%.0f')]
+#for $obs, $f in $mm
+#set $o = $getattr($day, $obs)
+    "$obs": { "min": $n($o.min, $f), "min_time": $t($o.mintime), "max": $n($o.max, $f), "max_time": $t($o.maxtime) },
+#end for
+    "wind": {
+      "avg": $n($day.wind.avg),
+      "max": $n($day.wind.max), "max_time": $t($day.wind.maxtime),
+      "max_dir": $n($day.wind.gustdir, '%.0f')
+    },
+    "rain": { "sum": $n($day.rain.sum, '%.1f') },
+    "rainRate": { "max": $n($day.rainRate.max, '%.1f'), "max_time": $t($day.rainRate.maxtime) },
+    "ET": { "sum": $n($day.ET.sum, '%.2f'), "max": $n($day.ET.max, '%.2f'), "max_time": $t($day.ET.maxtime) }
+  },
+## Time of the last rain (climate_extremes.LastRain); null without the extension
+  "last_rain": #if $varExists('last_rain') then $t($last_rain) else 'null'#,
+## The same calendar day one year ago ("One year ago" card)
+#set $ya = $day($days_ago=365)
+  "year_ago": {
+    "date": "$ya.start.format('%Y-%m-%d')",
+    "outTemp": { "min": $n($ya.outTemp.min), "max": $n($ya.outTemp.max) },
+    "outHumidity": { "min": $n($ya.outHumidity.min, '%.0f'), "max": $n($ya.outHumidity.max, '%.0f') },
+    "barometer": { "min": $n($ya.barometer.min), "max": $n($ya.barometer.max) },
+    "dewpoint": { "min": $n($ya.dewpoint.min), "max": $n($ya.dewpoint.max) },
+    "rain": { "sum": $n($ya.rain.sum, '%.1f') }
+  },
+  "almanac": {
+    "sunrise": $t($almanac.sunrise),
+    "sunset": $t($almanac.sunset),
+    "moon_fullness": $almanac.moon_fullness,
+#if $almanac.hasExtras
+    "moonrise": $t($almanac.moon.rise),
+    "moonset": $t($almanac.moon.set)
+#else
+    "moonrise": null,
+    "moonset": null
+#end if
+  }
+}

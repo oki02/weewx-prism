@@ -1,0 +1,295 @@
+/* Sub pages: tabs, statistic cards, tables, webcam, footer, consent, widget. */
+
+.app--page { align-content: start; }
+.block, #heat { display: grid; gap: var(--gap); }
+.notice { margin: 0; padding: var(--pad); border-radius: var(--radius); }
+.more { margin: 12px 4px 0; text-align: right; } /* spacing to the cards above */
+.more a { color: var(--text); }
+
+/* Tabs (history) */
+.tabs {
+  display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+  overflow-x: auto; scrollbar-width: none;
+}
+.tabs a {
+  flex: 1 0 auto; text-align: center; padding: 10px 14px; border-radius: 999px;
+  color: var(--text-muted); text-decoration: none; font-weight: 500; min-height: 44px; box-sizing: border-box;
+}
+.tabs a[aria-selected='true'] { background: var(--glass-active); color: var(--text); }
+
+/* Key figures */
+.summary, .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.stat { display: grid; gap: 2px; padding: var(--pad); border-radius: var(--radius); }
+.stat__label { font-size: 0.8rem; color: var(--text-muted); }
+.stat__value { font-size: 1.4rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat__meta { font-size: 0.78rem; color: var(--text-faint); }
+.charts--grid { display: grid; gap: var(--gap); }
+.chart__empty { color: var(--text-muted); padding: 2rem 0; text-align: center; }
+
+/* Tables */
+.table-wrap { border-radius: var(--radius); overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.table th, .table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid rgb(255 255 255 / 0.12); white-space: nowrap; }
+.table tr > :first-child { text-align: left; }
+/* Only in tables that scroll sideways: first column sticky and opaque, so nothing shows through */
+.table-wrap .table tr > :first-child { position: sticky; left: 0; z-index: 1; background: linear-gradient(var(--glass-fallback), var(--glass-fallback)), var(--sky-1); box-shadow: 6px 0 8px -6px rgb(0 0 0 / 0.35); }
+.table th, .table td { padding-left: 14px; }
+.table thead th { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+.table tbody tr:last-child > * { border-bottom: 0; }
+.table small { display: block; font-size: 0.72rem; color: var(--text-faint); font-weight: 400; }
+.table a { color: var(--text); }
+.table--records td, .table--records th { text-align: left; white-space: normal; }
+
+/* Chips (archive years) */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--glass-bg);
+  border: 1px solid var(--glass-border); color: var(--text); text-decoration: none; font-size: 0.9rem; min-height: 20px;
+}
+h2 .chip { font-size: 0.75rem; vertical-align: middle; margin-left: 8px; font-weight: 500; }
+.chip[aria-current] { background: var(--glass-active); font-weight: 600; }
+/* Background choice (More): radio buttons as chips */
+.sky-picker { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+.sky-picker .chip { cursor: pointer; position: relative; }
+.sky-picker input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.sky-picker .chip:has(input:checked) { background: var(--glass-active); font-weight: 600; }
+.sky-picker .chip:has(input:focus-visible) { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* Text pages */
+.prose .about ul { padding-left: 1.2rem; }
+.prose code { font-size: 0.9em; background: rgb(0 0 0 / 0.18); padding: 1px 5px; border-radius: 4px; }
+.legal section + section { margin-top: 1rem; }
+.legal h2 { font-size: 1.05rem; }
+.lexikon dt { font-weight: 600; margin-top: 0.8rem; }
+.lexikon dd { margin: 0.2rem 0 0; color: var(--text-muted); }
+.spam-protected { unicode-bidi: bidi-override; direction: rtl; }
+.link-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+/* Clickable cards: icon, text, arrow – lift on hover */
+.link-card {
+  display: flex; align-items: center; gap: 14px; padding: 14px var(--pad); min-height: 64px;
+  color: var(--text); text-decoration: none; cursor: pointer;
+  transition: background 0.15s, transform 0.15s, border-color 0.15s;
+}
+.link-card__icon { width: 26px; height: 26px; flex: none; padding: 8px; box-sizing: content-box; border-radius: 12px; background: var(--glass-bg-strong); }
+.link-card__text { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.link-card__text strong { font-weight: 600; }
+.link-card__text small { color: var(--text-muted); font-size: 0.8rem; }
+.link-card__chev { width: 20px; height: 20px; flex: none; color: var(--text-muted); transition: transform 0.15s, color 0.15s; }
+.link-card:hover, .link-card:focus-visible { background: var(--glass-bg-strong); border-color: rgb(255 255 255 / 0.45); transform: translateY(-2px); }
+.link-card:hover .link-card__chev, .link-card:focus-visible .link-card__chev { transform: translateX(3px); color: var(--text); }
+.link-card:active { transform: translateY(0) scale(0.99); }
+.link-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .link-card, .link-card__chev { transition: none; } }
+details summary { cursor: pointer; font-weight: 600; }
+details[open] > summary { margin-bottom: 10px; }
+
+/* Webcam */
+.cam { margin: 0; padding: var(--pad); border-radius: var(--radius); display: grid; gap: 10px; }
+.cam img, .cam video { width: 100%; height: auto; border-radius: var(--radius-sm); background: rgb(0 0 0 / 0.2); aspect-ratio: 16 / 9; object-fit: cover; }
+.cam figcaption { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+.field { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.field input { font: inherit; color: var(--text); background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 10px; padding: 8px 10px; color-scheme: dark; }
+
+/* Footer */
+.footer { max-width: 1200px; margin: 0 auto; padding: var(--gap) var(--gap) calc(var(--nav-h) + 2 * var(--gap) + env(safe-area-inset-bottom)); font-size: 0.8rem; color: var(--text-faint); text-align: center; }
+.footer p { margin: 0.3rem 0; }
+.footer a { color: var(--text-muted); }
+.footer__links a { display: inline-block; padding: 6px 2px; }
+
+/* Consent (analytics) */
+.consent {
+  position: fixed; z-index: 20; left: var(--gap); right: var(--gap); bottom: calc(var(--nav-h) + 2 * var(--gap) + env(safe-area-inset-bottom));
+  max-width: 520px; margin: 0 auto; padding: var(--pad); border-radius: var(--radius); font-size: 0.88rem;
+}
+.consent p { margin: 0 0 10px; }
+.consent a { color: var(--text); }
+.consent__actions { display: flex; gap: 8px; justify-content: flex-end; }
+.consent button { font: inherit; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--glass-border); background: transparent; color: var(--text); cursor: pointer; min-height: 44px; }
+.consent button.primary { background: var(--text); color: var(--sky-1); font-weight: 600; }
+
+/* Widget */
+.widget-page, .widget-page body { background: transparent; min-height: 0; padding: 0; margin: 0; }
+.widget-page body::before { display: none; }
+.widget { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 14px 18px; border-radius: var(--radius); color: var(--text); text-decoration: none; font-family: var(--font); background: linear-gradient(160deg, var(--sky-1), var(--sky-2)); }
+.widget__place { font-weight: 600; }
+.widget__temp { grid-row: span 2; font-size: 2.2rem; font-weight: 300; font-variant-numeric: tabular-nums; }
+.widget__meta { font-size: 0.78rem; color: var(--text-muted); }
+
+@media (min-width: 600px) {
+  .summary, .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .charts--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .link-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .app.app--page { grid-template-columns: minmax(0, 1fr); }
+  .app--page .tabs { justify-self: start; min-width: 480px; }
+  .charts--grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer { padding-bottom: var(--gap); }
+  .consent { bottom: var(--gap); }
+}
+
+/* Sun & Moon: text values instead of numbers → smaller font */
+.tiles--wide .tile__value { font-size: clamp(1.25rem, 5vw, 1.75rem); line-height: 1.2; overflow-wrap: anywhere; }
+
+/* Home page: webcam, one year ago, statistics */
+.card { padding: var(--pad); border-radius: var(--radius); }
+.card h2, .card summary { margin: 0 0 8px; font-size: 0.95rem; font-weight: 600; }
+.card img { width: 100%; height: auto; border-radius: var(--radius-sm); margin-top: 8px; }
+.card a { color: var(--text); }
+.card__sub { margin: 0 0 6px; font-size: 0.8rem; color: var(--text-muted); }
+.minmax { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.minmax th { font-weight: 500; text-align: center; padding: 4px; }
+.minmax td { width: 30%; font-size: 0.9rem; padding: 4px; }
+.minmax .lo { color: var(--lo); text-align: left; }
+.minmax .hi { color: var(--hi); text-align: right; }
+.tile__sub .lo { color: var(--lo); }
+.tile__sub .hi { color: var(--hi); }
+.tile__sub small { color: var(--text-faint); font-size: 0.85em; }
+.home-stats { display: grid; gap: var(--gap); }
+.home-stats__grid { display: grid; gap: var(--gap); align-items: start; }
+@media (min-width: 900px) {
+  .home-stats { grid-column: 1 / -1; }
+  .home-stats__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.2fr); }
+}
+@media (min-width: 900px) {
+  /* left column of the home page: 2 tiles side by side, so the min/max lines have room */
+  .col .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Hero row: on mobile only the temperature, on desktop full width with the live image on the right */
+.hero-row { display: grid; gap: var(--gap); }
+.hero-cam { display: none; margin: 0; padding: 10px; overflow: hidden; }
+.hero-cam img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-sm); aspect-ratio: 16 / 9; background: rgb(0 0 0 / 0.2); }
+.hero-cam a { color: var(--text); }
+.hero-cam figcaption { font-size: 0.8rem; color: var(--text-muted); padding: 8px 4px 0; }
+.hero-cam--error img { opacity: 0; }
+@media (min-width: 900px) {
+  .hero-row { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+  .hero-row:has(.hero-cam[hidden]), .hero-row:not(:has(.hero-cam)) { grid-template-columns: 1fr; } /* no webcam → full width */
+  .hero-cam:not([hidden]) { display: flex; flex-direction: column; }
+  .hero-row wx-hero { display: flex; flex-direction: column; justify-content: center; }
+  .hero-cam > a { flex: 1; min-height: 0; }
+  /* The live image is already at the top → collapsible webcam card only on mobile */
+  #webcam-card { display: none; }
+}
+
+/* History icon on cards */
+.icon-btn {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; flex: none;
+  border: 1px solid var(--glass-border); border-radius: 999px; background: var(--glass-bg);
+  color: var(--text); cursor: pointer; transition: background 0.15s, transform 0.15s;
+}
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn:hover { background: var(--glass-bg-strong); }
+.icon-btn:active { transform: scale(0.92); }
+.icon-btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.tile__tools { display: inline-flex; align-items: center; gap: 6px; }
+/* Touch target ≥ 44px without enlarging the card */
+.tile__chart { position: relative; width: 28px; height: 28px; }
+.tile__chart svg { width: 15px; height: 15px; }
+.tile__chart::after { content: ''; position: absolute; inset: -8px; }
+/* Distance to the rounded card edge (radius 20px): icon slightly inwards and down */
+.tile .tile__tools { margin: 2px 2px 0 0; }
+.tile__label { min-height: 28px; }
+.tile__label { align-items: flex-start; }
+.tile__label > span:first-child { min-width: 0; padding-top: 5px; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
+.tile__value .tile__trend { display: inline-block; margin-left: 2px; vertical-align: middle; font-size: 0.72rem; font-weight: 400; letter-spacing: 0; }
+wx-hero { position: relative; }
+wx-hero > .tile__chart { position: absolute; top: 18px; right: 18px; }
+
+/* History dialog with animation (grows from the centre, backdrop is blurred) */
+.chart-dialog {
+  width: min(760px, calc(100vw - 2 * var(--gap))); max-height: calc(100dvh - 2 * var(--gap));
+  margin: auto; padding: var(--pad); color: var(--text); overflow: auto;
+  background: linear-gradient(var(--glass-bg-strong), var(--glass-bg-strong)), var(--glass-fallback);
+}
+.chart-dialog[open] { animation: dialog-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.chart-dialog.is-closing { animation: dialog-out 0.18s ease-in forwards; }
+.chart-dialog::backdrop { background: rgb(5 12 30 / 0.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.chart-dialog[open]::backdrop { animation: fade-in 0.28s ease; }
+.chart-dialog.is-closing::backdrop { animation: fade-out 0.18s ease forwards; }
+.chart-dialog__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.chart-dialog__head h2 { margin: 0; font-size: 1.05rem; font-weight: 600; text-transform: none; letter-spacing: 0; }
+.chart-dialog__sub { margin: 2px 0 10px; font-size: 0.8rem; color: var(--text-muted); }
+.chart-dialog__body { display: grid; gap: var(--gap); }
+.chart-dialog__body .chart { background: transparent; border: 0; box-shadow: none; padding: 0; }
+.chart-dialog .more { margin-top: 8px; }
+.chart-dialog__body .chart:only-child .chart__title { display: none; } /* the title is already in the dialog header */
+/* Full screen (history page): almost the whole screen, the script sets the chart height */
+.chart-dialog--full { width: calc(100vw - 2 * var(--gap)); max-width: 1400px; }
+@media (max-width: 599px) {
+  .chart-dialog--full { height: 100dvh; max-height: 100dvh; border-radius: 0; }
+}
+.chart-dialog__body .chart:only-child .chart__expand { display: none; }
+/* Large webcam: image as big as possible, fully visible */
+/* The frame reserves the 16:9 area itself – an image that fails to load (alt text) would collapse to 0 */
+.cam-zoom { display: block; cursor: zoom-in; border-radius: var(--radius-sm); aspect-ratio: 16 / 9; }
+.cam-zoom img { width: 100%; height: 100%; }
+.cam-zoom:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.hero-cam a[data-cam-zoom] { cursor: zoom-in; }
+.cam-dialog { width: calc(100vw - 2 * var(--gap)); max-width: 1800px; }
+.cam-dialog {
+  --cam-max-h: calc(100dvh - 2 * var(--gap) - 2 * var(--pad) - 100px); /* room for header and caption */
+}
+.cam-dialog__img {
+  /* fixed width (independent of the image): as wide as possible but fully visible */
+  display: block; margin: 10px auto 0; width: min(100%, calc(var(--cam-max-h) * 16 / 9)); height: auto;
+  aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--radius-sm); background: rgb(0 0 0 / 0.2);
+}
+.cam-dialog__caption { margin: 10px 0 0; }
+/* Phone in portrait: full screen, image edge to edge (held in landscape it gets big) */
+@media (max-width: 599px) {
+  .cam-dialog { height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .cam-dialog[open] { display: flex; flex-direction: column; }
+  .cam-dialog .chart-dialog__head { margin-bottom: auto; }
+  .cam-dialog__caption { margin-bottom: auto; }
+  .cam-dialog__img { width: calc(100% + 2 * var(--pad)); max-width: none; margin-inline: calc(-1 * var(--pad)); border-radius: 0; }
+}
+/* Phone in landscape / low windows: reserve little room for header and caption */
+@media (max-height: 500px) {
+  .cam-dialog { --cam-max-h: calc(100dvh - 96px); padding: 8px 12px; }
+  .cam-dialog__img { margin-top: 4px; }
+  .cam-dialog__caption { margin-top: 4px; }
+}
+.cam-dialog__caption a { color: var(--text); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(16px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes dialog-out { to { opacity: 0; transform: translateY(10px) scale(0.96); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+/* Mobile: as a sheet from the bottom */
+@media (max-width: 599px) {
+  .chart-dialog { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: var(--radius) var(--radius) 0 0;
+    padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom)); }
+  .chart-dialog[open] { animation: sheet-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .chart-dialog.is-closing { animation: sheet-out 0.2s ease-in forwards; }
+}
+@keyframes sheet-in { from { transform: translateY(100%); } }
+@keyframes sheet-out { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .chart-dialog[open], .chart-dialog.is-closing, .chart-dialog::backdrop { animation-duration: 1ms !important; }
+}
+/* Home page without chart column: readings across the full width on desktop */
+@media (min-width: 900px) {
+  .app:has(#tiles) .col { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+  .app:has(#tiles) .col > section, .app:has(#tiles) .col > .notice { grid-column: 1 / -1; }
+  .app:has(#tiles) .col .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* In narrow tiles the trend may wrap to the next line instead of overflowing */
+.tile__value { flex-wrap: wrap; row-gap: 2px; }
+.tile__value .tile__trend { align-self: center; }
+
+/* List tables (e.g. all heat waves) */
+.table--compact td { width: 1%; padding-left: 24px; } /* number columns narrow, the period takes the rest */
+.table--compact tbody th { font-weight: 400; }
+
+/* Until the first data: everything below the temperature invisible (does not count as a layout shift),
+   temperature card as a placeholder in its final size with muted "–" */
+.is-loading main > :not(.topbar):not(.hero-row), .is-loading .footer { visibility: hidden; opacity: 0; }
+/* then fade in briefly instead of abruptly (browsers without prerendering, e.g. Safari) */
+main > :not(.topbar):not(.hero-row), .footer { transition: opacity 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) { main > *, .footer { transition: none; } }
+.is-loading wx-hero { color: var(--text-faint); }
+/* "Data outdated" may wrap on mobile → the header reserves two lines */
+@media (max-width: 599px) { .topbar .updated { min-height: 40px; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; } }

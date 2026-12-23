@@ -1,0 +1,12 @@
+#encoding UTF-8
+## /v2/day.json — last 24 h for the home page and "Today" in the history.
+#include "v2/series.inc"
+#set $iv = int($Extras.day_interval)
+#set $riv = int($Extras.day_rain_interval)
+#set $sp = $span($hour_delta=24)
+{
+$head($sp, $iv, $riv)
+  "series": {
+$short_series($sp, $iv, $riv)
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/oki02/weewx-prism/main/docs/schema/stats.schema.json",
+  "title": "/v2/stats.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated",
+    "units",
+    "definitions",
+    "records",
+    "years",
+    "extremes"
+  ],
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "yearCounts": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9]{4}$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "wave": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "days",
+        "max_c"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/date"
+        },
+        "end": {
+          "$ref": "#/$defs/date"
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "max_c": {
+          "type": "number"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "value",
+        "time"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "time": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "dir": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "records": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/record"
+      },
+      "required": [
+        "outTemp_max",
+        "outTemp_min",
+        "wind_max",
+        "rain_day_max",
+        "barometer_max",
+        "barometer_min"
+      ]
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "integer"
+    },
+    "extremes": {
+      "type": "object",
+      "required": [
+        "tropical_nights",
+        "heatwave_count",
+        "heatwaves",
+        "warmest_night",
+        "longest_heatwave",
+        "current_heatwave"
+      ],
+      "properties": {
+        "tropical_nights": {
+          "$ref": "#/$defs/yearCounts"
+        },
+        "heatwave_count": {
+          "$ref": "#/$defs/yearCounts"
+        },
+        "heatwaves": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wave"
+          }
+        },
+        "warmest_night": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "date",
+                "min_c"
+              ],
+              "properties": {
+                "date": {
+                  "$ref": "#/$defs/date"
+                },
+                "min_c": {
+                  "type": "number"
+                }
+              }
+            }
+          ]
+        },
+        "longest_heatwave": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/wave"
+            }
+          ]
+        },
+        "current_heatwave": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "start",
+                "days",
+                "max_c",
+                "today_included"
+              ],
+              "properties": {
+                "start": {
+                  "$ref": "#/$defs/date"
+                },
+                "days": {
+                  "type": "integer",
+                  "minimum": 3
+                },
+                "max_c": {
+                  "type": "number"
+                },
+                "today_included": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "units": {
+      "type": "object",
+      "required": [
+        "temperature",
+        "rain",
+        "speed",
+        "pressure"
+      ]
+    },
+    "definitions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "records": {
+      "type": "object",
+      "required": [
+        "alltime",
+        "year"
+      ],
+      "properties": {
+        "alltime": {
+          "$ref": "#/$defs/records"
+        },
+        "year": {
+          "$ref": "#/$defs/records"
+        }
+      }
+    },
+    "years": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "year",
+          "outTemp_avg",
+          "rain",
+          "climate"
+        ],
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "outTemp_avg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "outTemp_max": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "outTemp_min": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rain": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "climate": {
+            "type": "object",
+            "required": [
+              "ice_days",
+              "frost_days",
+              "cold_days",
+              "summer_days",
+              "hot_days",
+              "desert_days",
+              "rain_days"
+            ],
+            "additionalProperties": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

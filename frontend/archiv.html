@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{t.archive.title}}</title>
+  <meta name="description" content="{{t.archive.description}}">
+  <!-- @head -->
+  <script type="module" src="/src/pages/archiv.js"></script>
+</head>
+<body class="is-loading">
+  <!-- @nav -->
+  <main class="app app--page">
+    <header class="topbar">
+      <h1>{{t.archive.h1}}</h1>
+      <p class="updated" id="crumbs" aria-live="polite">{{t.common.loading}}</p>
+    </header>
+    <nav class="chips" id="years" aria-label="{{t.archive.years}}"></nav>
+    <section id="view" class="block" aria-live="polite"></section>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

@@ -1,0 +1,26 @@
+#encoding UTF-8
+## /v2/now.md — short plain text of the current values for AI crawlers and people without JS.
+## Texts: lang/<lang>.conf ([Texts]); the language is set with `lang` in skin.conf / weewx.conf.
+#set $iv = int($Extras.get('update_interval_min', 5))
+#set $upd = $gettext('every_minute') if $iv == 1 else $gettext('every_n_minutes') % $iv
+# $Extras.station_name – $gettext('now_title')
+
+$gettext('now_as_of') $current.dateTime.format($gettext('date_time_format')) $gettext('now_local'), $gettext('now_location'): $station.location, $gettext('now_altitude'): ${'%.0f' % $station.altitude.meter.raw} m
+
+| $gettext('now_quantity') | $gettext('now_current') | $gettext('now_today_min') | $gettext('now_today_max') |
+|---|---|---|---|
+| $gettext('now_temp') | $current.outTemp | $day.outTemp.min | $day.outTemp.max |
+| $gettext('now_feels') | $current.appTemp | | |
+| $gettext('now_dew') | $current.dewpoint | $day.dewpoint.min | $day.dewpoint.max |
+| $gettext('now_hum') | $current.outHumidity | $day.outHumidity.min | $day.outHumidity.max |
+| $gettext('now_baro') | $current.barometer | $day.barometer.min | $day.barometer.max |
+| $gettext('now_wind') | $current.windSpeed $gettext('now_from') $current.windDir.ordinal_compass | | $gettext('now_gust') $day.wind.max |
+| $gettext('now_rain') | $day.rain.sum | | $gettext('now_rate_max') $day.rainRate.max |
+| $gettext('now_uv') | $current.UV | | $day.UV.max |
+| $gettext('now_rad') | $current.radiation | | $day.radiation.max |
+
+$gettext('now_trend') (${'%.0f' % ($trend.time_delta.raw / 3600)} h): $trend.barometer
+
+$gettext('now_sunrise') $almanac.sunrise.format('%H:%M'), $gettext('now_sunset') $almanac.sunset.format('%H:%M').
+
+$gettext('now_machine'): [$Extras.station_url/v2/current.json]($Extras.station_url/v2/current.json) · ${gettext('now_updated') % $upd} · $gettext('now_since') $Extras.data_since

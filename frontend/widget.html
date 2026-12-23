@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" data-sky="day" class="widget-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{t.widget.title}}</title>
+  <!-- @head -->
+  <script type="module" src="/src/pages/widget.js"></script>
+</head>
+<body>
+  <a class="widget glass glass--strong" id="widget" href="{{station.url}}" target="_blank" rel="noopener" data-testid="widget">
+    <span class="widget__place">{{station.place}}</span>
+    <span class="widget__temp" id="w-temp">–</span>
+    <span class="widget__meta" id="w-meta"></span>
+  </a>
+</body>
+</html>

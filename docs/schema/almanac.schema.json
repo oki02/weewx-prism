@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/oki02/weewx-prism/main/docs/schema/almanac.schema.json",
+  "title": "/v2/almanac.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated",
+    "extended",
+    "sun",
+    "moon"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "integer"
+    },
+    "extended": {
+      "type": "boolean",
+      "description": "true if pyephem is installed (twilight, moon times, seasons)"
+    },
+    "sun": {
+      "type": "object",
+      "required": [
+        "rise",
+        "set",
+        "daylight_s"
+      ],
+      "properties": {
+        "rise": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "set": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "daylight_s": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "transit": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "civil_dawn": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "civil_dusk": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "altitude": {
+          "type": "number"
+        },
+        "azimuth": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "moon": {
+      "type": "object",
+      "required": [
+        "phase",
+        "phase_index",
+        "fullness"
+      ],
+      "properties": {
+        "phase": {
+          "type": "string"
+        },
+        "phase_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "fullness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    }
+  }
+}

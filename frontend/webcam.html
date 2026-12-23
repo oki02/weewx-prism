@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-sky="day">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{t.webcam.title}}</title>
+  <meta name="description" content="{{t.webcam.description}}">
+  <!-- @head -->
+  <script type="module" src="/src/pages/webcam.js"></script>
+</head>
+<body>
+  <!-- @nav -->
+  <main class="app app--page">
+    <header class="topbar">
+      <h1>{{t.webcam.h1}}</h1>
+      <p class="updated" id="updated" aria-live="polite"></p>
+    </header>
+    <figure class="glass cam">
+      <a href="{{features.webcam.live_image}}" data-cam-zoom class="cam-zoom" aria-label="{{t.home.cam_zoom}}"><img id="live" alt="{{t.home.cam_alt}}" width="1920" height="1080" decoding="async"></a>
+      <figcaption id="live-caption">{{t.webcam.live_caption}}</figcaption>
+    </figure>
+    <section class="block" aria-labelledby="h-tl" id="zeitraffer">
+      <h2 id="h-tl">{{t.webcam.timelapse}}</h2>
+      <div class="glass cam">
+        <label class="field">{{t.webcam.day}} <input type="date" id="tl-date"></label>
+        <video id="tl-video" controls muted playsinline preload="metadata"></video>
+      </div>
+    </section>
+  </main>
+  <!-- @footer -->
+</body>
+</html>

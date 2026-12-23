@@ -1,0 +1,23 @@
+#encoding UTF-8
+## /v2/archive/YYYY.json — monthly values of one year (SummaryByYear).
+#include "v2/helpers.inc"
+#set $c = lambda v: 'null' if (v is None or v.raw is None) else str(int(v.raw))
+#set $FROST = (-0.1, 'degree_C', 'group_temperature')
+#set $SUMMER = (25.0, 'degree_C', 'group_temperature')
+#set $HOT = (30.0, 'degree_C', 'group_temperature')
+#set $RAINDAY = (0.1, 'mm', 'group_rain')
+#set $months = list($year.months)
+{
+  "schema_version": $Extras.schema_version,
+  "period": "$year.start.format('%Y')",
+  "summary": {
+    "outTemp_avg": $n($year.outTemp.avg), "outTemp_max": $n($year.outTemp.max), "outTemp_max_time": $t($year.outTemp.maxtime),
+    "outTemp_min": $n($year.outTemp.min), "outTemp_min_time": $t($year.outTemp.mintime),
+    "rain": $n($year.rain.sum), "wind_max": $n($year.wind.max), "wind_max_time": $t($year.wind.maxtime)
+  },
+  "months": [
+#for $i, $m in enumerate($months)
+    {"month": "$m.start.format('%Y-%m')", "has_data": #if $m.outTemp.has_data then 'true' else 'false'#, "outTemp_avg": $n($m.outTemp.avg), "outTemp_max": $n($m.outTemp.max), "outTemp_min": $n($m.outTemp.min), "rain": $n($m.rain.sum), "wind_max": $n($m.wind.max), "frost_days": $c($m.outTemp.min_le($FROST)), "summer_days": $c($m.outTemp.max_ge($SUMMER)), "hot_days": $c($m.outTemp.max_ge($HOT)), "rain_days": $c($m.rain.sum_ge($RAINDAY))}#if $i < len($months) - 1 then ',' else ''#
+#end for
+  ]
+}

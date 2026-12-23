@@ -1,0 +1,86 @@
+/* Design tokens. Change colours/spacing/glass values only here. */
+@font-face {
+  font-family: 'Rubik';
+  src: url('/fonts/Rubik-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rubik';
+  src: url('/fonts/Rubik-Regular.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Sky (background) – switched via [data-sky] on <html> */
+  --sky-1: #093c70;
+  --sky-2: #1766a6;
+  --sky-3: #1d6fb0;
+
+  /* Text – contrast ≥ 4.5:1 on every surface of every sky: `node scripts/contrast.mjs` */
+  --text: #ffffff;
+  --text-muted: rgb(255 255 255 / 0.9);
+  --text-faint: rgb(255 255 255 / 0.84);
+
+  /* Accents */
+  --hi: #ffcf8a;     /* Maximum, warm */
+  --lo: #b8e2ff;     /* Minimum, kalt */
+  --ok: #8ff0b4;
+  --warn: #ffd166;
+
+  /* Glass – slightly dark tint, so white text stays readable over a bright sky */
+  --glass-bg: rgb(4 26 54 / 0.2);
+  --glass-bg-strong: rgb(4 26 54 / 0.28);
+  --glass-active: rgb(255 255 255 / 0.14); /* active menu item/tab */
+  --glass-border: rgb(255 255 255 / 0.28);
+  --glass-blur: 18px;
+  --glass-saturate: 160%;
+  --glass-shadow: 0 8px 32px rgb(8 24 48 / 0.22);
+  --glass-fallback: rgb(22 62 104 / 0.92);
+
+  /* Form */
+  --radius: 20px;
+  --radius-sm: 14px;
+  --gap: 12px;
+  --pad: 16px;
+
+  --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --nav-h: 64px;
+}
+
+[data-sky='night'] {
+  --sky-1: #04081a;
+  --sky-2: #16264f;
+  --sky-3: #2c4280;
+  --glass-bg: rgb(255 255 255 / 0.08);
+  --glass-bg-strong: rgb(255 255 255 / 0.12);
+}
+/* Dark: neutral near-black without a blue tint – only by choice on "More", never automatic */
+[data-sky='dark'] {
+  --sky-1: #0a0b0d;
+  --sky-2: #131519;
+  --sky-3: #1c1f24;
+  --glass-bg: rgb(255 255 255 / 0.06);
+  --glass-bg-strong: rgb(255 255 255 / 0.09);
+  --glass-active: rgb(255 255 255 / 0.14);
+  --glass-border: rgb(255 255 255 / 0.16);
+  --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.4);
+  --glass-fallback: rgb(28 30 34 / 0.94);
+}
+[data-sky='dusk'] {
+  --sky-1: #1f2360;
+  --sky-2: #7d3f68;
+  --sky-3: #a8502c;
+  --glass-bg: rgb(26 12 40 / 0.22);
+  --glass-bg-strong: rgb(26 12 40 / 0.3);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --gap: 16px;
+    --pad: 20px;
+  }
+}

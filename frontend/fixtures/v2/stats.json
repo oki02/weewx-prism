@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "generated": 1784116800,
+  "units": {
+    "temperature": "°C", "pressure": "hPa",
+    "speed": "km/h", "rain": "mm",
+    "rain_rate": "mm/h", "radiation": "W/m²",
+    "humidity": "%"
+  },
+  "definitions": {
+    "ice_day": "Daily maximum < 0 °C",
+    "frost_day": "Daily minimum < 0 °C",
+    "cold_day": "Daily maximum < 10 °C",
+    "summer_day": "Daily maximum >= 25 °C",
+    "hot_day": "Daily maximum >= 30 °C",
+    "desert_day": "Daily maximum >= 35 °C",
+    "rain_day": "Daily precipitation >= 0.1 mm",
+    "tropical_night": "Minimum between 22:00 (previous day) and 06:00 >= 20 °C",
+    "heatwave": "At least 3 days in a row with a daily maximum >= 30 °C"
+  },
+  "records": {
+    "alltime": {
+      "outTemp_max": {"value": 36.8, "time": 1784033700},
+      "outTemp_min": {"value": -12.5, "time": 1738635300},
+      "dewpoint_max": {"value": 23.5, "time": 1783931400},
+      "dewpoint_min": {"value": -14.5, "time": 1738635300},
+      "outHumidity_min": {"value": 41, "time": 1735739400},
+      "barometer_max": {"value": 1022.2, "time": 1735687800},
+      "barometer_min": {"value": 1009.8, "time": 1735857000},
+      "wind_max": {"value": 28.8, "time": 1739023200, "dir": 210},
+      "rainRate_max": {"value": 24.0, "time": 1784041500},
+      "rain_day_max": {"value": 15.1, "time": 1783980000},
+      "UV_max": {"value": 8.0, "time": 1750156200},
+      "radiation_max": {"value": 848, "time": 1782210600}
+    },
+    "year": {
+      "outTemp_max": {"value": 36.8, "time": 1784033700},
+      "outTemp_min": {"value": -11.4, "time": 1770428400},
+      "dewpoint_max": {"value": 23.5, "time": 1783931400},
+      "dewpoint_min": {"value": -13.4, "time": 1770428400},
+      "outHumidity_min": {"value": 41, "time": 1767361200},
+      "barometer_max": {"value": 1022.2, "time": 1767482700},
+      "barometer_min": {"value": 1009.8, "time": 1767310800},
+      "wind_max": {"value": 28.4, "time": 1770212100, "dir": 290},
+      "rainRate_max": {"value": 24.0, "time": 1784041500},
+      "rain_day_max": {"value": 15.1, "time": 1783980000},
+      "UV_max": {"value": 8.0, "time": 1781347200},
+      "radiation_max": {"value": 848, "time": 1782210600}
+    }
+  },
+  "years": [
+    {"year": 2025, "outTemp_avg": 9.8, "outTemp_max": 36.7, "outTemp_min": -12.5, "rain": 84.0, "climate": {"ice_days": 0, "frost_days": 154, "cold_days": 113, "summer_days": 77, "hot_days": 17, "desert_days": 7, "rain_days": 35}},
+    {"year": 2026, "outTemp_avg": 8.0, "outTemp_max": 36.8, "outTemp_min": -11.4, "rain": 60.7, "climate": {"ice_days": 0, "frost_days": 96, "cold_days": 78, "summer_days": 33, "hot_days": 4, "desert_days": 4, "rain_days": 20}}
+  ],
+  "extremes": {"tropical_nights": {"2025": 14, "2026": 3}, "heatwave_count": {"2025": 3, "2026": 1}, "heatwaves": [{"start": "2025-06-24", "end": "2025-06-26", "days": 3, "max_c": 34.5}, {"start": "2025-07-08", "end": "2025-07-14", "days": 7, "max_c": 36.7}, {"start": "2025-08-13", "end": "2025-08-15", "days": 3, "max_c": 34.0}, {"start": "2026-07-12", "end": "2026-07-14", "days": 3, "max_c": 36.8}], "warmest_night": {"date": "2025-07-14", "min_c": 23.3}, "longest_heatwave": {"start": "2025-07-08", "end": "2025-07-14", "days": 7, "max_c": 36.7}, "current_heatwave": {"start": "2026-07-12", "days": 4, "max_c": 36.8, "today_included": true}}
+}

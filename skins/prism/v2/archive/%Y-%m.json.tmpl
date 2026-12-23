@@ -1,0 +1,18 @@
+#encoding UTF-8
+## /v2/archive/YYYY-MM.json — daily values of one month (SummaryByMonth).
+#include "v2/helpers.inc"
+#set $days = list($month.days)
+{
+  "schema_version": $Extras.schema_version,
+  "period": "$month.start.format('%Y-%m')",
+  "summary": {
+    "outTemp_avg": $n($month.outTemp.avg), "outTemp_max": $n($month.outTemp.max), "outTemp_max_time": $t($month.outTemp.maxtime),
+    "outTemp_min": $n($month.outTemp.min), "outTemp_min_time": $t($month.outTemp.mintime),
+    "rain": $n($month.rain.sum), "wind_max": $n($month.wind.max), "wind_max_time": $t($month.wind.maxtime)
+  },
+  "days": [
+#for $i, $d in enumerate($days)
+    {"date": "$d.start.format('%Y-%m-%d')", "outTemp_avg": $n($d.outTemp.avg), "outTemp_max": $n($d.outTemp.max), "outTemp_min": $n($d.outTemp.min), "outHumidity_avg": $n($d.outHumidity.avg, '%.0f'), "barometer_avg": $n($d.barometer.avg), "rain": $n($d.rain.sum), "wind_avg": $n($d.wind.avg), "wind_max": $n($d.wind.max), "wind_dir": $n($d.wind.vecdir, '%.0f'), "radiation_max": $n($d.radiation.max, '%.0f'), "UV_max": $n($d.UV.max)}#if $i < len($days) - 1 then ',' else ''#
+#end for
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/oki02/weewx-prism/main/docs/schema/day.schema.json",
+  "title": "/v2/day.json, yesterday.json, week.json, month.json, year.json (time series)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated",
+    "start",
+    "end",
+    "interval_s",
+    "series"
+  ],
+  "$defs": {
+    "series": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "integer"
+          },
+          {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        ],
+        "minItems": 2,
+        "maxItems": 2
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "integer"
+    },
+    "start": {
+      "type": "integer"
+    },
+    "end": {
+      "type": "integer"
+    },
+    "interval_s": {
+      "type": "integer",
+      "minimum": 60
+    },
+    "rain_interval_s": {
+      "type": "integer",
+      "minimum": 60
+    },
+    "series": {
+      "type": "object",
+      "required": [
+        "outTemp",
+        "barometer",
+        "windSpeed",
+        "rain"
+      ],
+      "additionalProperties": {
+        "$ref": "#/$defs/series"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "description": "only yesterday.json"
+    }
+  },
+  "description": "Common format of all time series. year.json contains daily values (plus outTemp_min/outTemp_max)."
+}

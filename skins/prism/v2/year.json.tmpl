@@ -1,0 +1,10 @@
+#encoding UTF-8
+## /v2/year.json — last 365 days as daily values (min/max/mean, rain sum).
+#include "v2/series.inc"
+#set $sp = $span($day_delta=365)
+{
+$head($sp, 86400, 86400)
+  "series": {
+$daily_series($sp)
+  }
+}

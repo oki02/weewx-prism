@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "period": "2026-05",
+  "summary": {
+    "outTemp_avg": 14.4, "outTemp_max": 25.7, "outTemp_max_time": 1779802500,
+    "outTemp_min": 2.4, "outTemp_min_time": 1777683600,
+    "rain": 7.2, "wind_max": 28.4, "wind_max_time": 1779108600
+  },
+  "days": [
+    {"date": "2026-05-01", "outTemp_avg": 9.4, "outTemp_max": 15.9, "outTemp_min": 3.5, "outHumidity_avg": 65, "barometer_avg": 1012.7, "rain": 0.0, "wind_avg": 10.7, "wind_max": 28.1, "wind_dir": 239, "radiation_max": 715, "UV_max": 6.7},
+    {"date": "2026-05-02", "outTemp_avg": 10.5, "outTemp_max": 17.6, "outTemp_min": 2.4, "outHumidity_avg": 65, "barometer_avg": 1011.7, "rain": 0.0, "wind_avg": 10.8, "wind_max": 27.0, "wind_dir": 239, "radiation_max": 722, "UV_max": 6.8},
+    {"date": "2026-05-03", "outTemp_avg": 9.9, "outTemp_max": 16.4, "outTemp_min": 3.8, "outHumidity_avg": 65, "barometer_avg": 1019.3, "rain": 0.0, "wind_avg": 10.9, "wind_max": 28.1, "wind_dir": 242, "radiation_max": 733, "UV_max": 6.9},
+    {"date": "2026-05-04", "outTemp_avg": 9.8, "outTemp_max": 16.7, "outTemp_min": 2.9, "outHumidity_avg": 65, "barometer_avg": 1020.3, "rain": 0.0, "wind_avg": 10.5, "wind_max": 25.9, "wind_dir": 243, "radiation_max": 723, "UV_max": 6.8},
+    {"date": "2026-05-05", "outTemp_avg": 10.5, "outTemp_max": 17.4, "outTemp_min": 3.3, "outHumidity_avg": 65, "barometer_avg": 1012.7, "rain": 0.0, "wind_avg": 10.8, "wind_max": 27.7, "wind_dir": 243, "radiation_max": 732, "UV_max": 6.9},
+    {"date": "2026-05-06", "outTemp_avg": 11.8, "outTemp_max": 18.8, "outTemp_min": 3.9, "outHumidity_avg": 65, "barometer_avg": 1011.7, "rain": 0.0, "wind_avg": 10.8, "wind_max": 27.7, "wind_dir": 242, "radiation_max": 741, "UV_max": 7.0},
+    {"date": "2026-05-07", "outTemp_avg": 12.1, "outTemp_max": 18.8, "outTemp_min": 5.3, "outHumidity_avg": 65, "barometer_avg": 1019.3, "rain": 0.0, "wind_avg": 10.7, "wind_max": 27.0, "wind_dir": 241, "radiation_max": 736, "UV_max": 6.9},
+    {"date": "2026-05-08", "outTemp_avg": 12.4, "outTemp_max": 19.3, "outTemp_min": 5.4, "outHumidity_avg": 65, "barometer_avg": 1020.3, "rain": 0.0, "wind_avg": 10.8, "wind_max": 26.6, "wind_dir": 239, "radiation_max": 747, "UV_max": 7.0},
+    {"date": "2026-05-09", "outTemp_avg": 12.0, "outTemp_max": 18.6, "outTemp_min": 5.9, "outHumidity_avg": 65, "barometer_avg": 1012.7, "rain": 2.4, "wind_avg": 10.8, "wind_max": 27.4, "wind_dir": 238, "radiation_max": 743, "UV_max": 7.0},
+    {"date": "2026-05-10", "outTemp_avg": 13.5, "outTemp_max": 20.6, "outTemp_min": 5.1, "outHumidity_avg": 65, "barometer_avg": 1011.7, "rain": 0.0, "wind_avg": 10.6, "wind_max": 28.1, "wind_dir": 237, "radiation_max": 755, "UV_max": 7.1},
+    {"date": "2026-05-11", "outTemp_avg": 13.5, "outTemp_max": 20.1, "outTemp_min": 7.1, "outHumidity_avg": 65, "barometer_avg": 1019.3, "rain": 0.0, "wind_avg": 10.5, "wind_max": 27.0, "wind_dir": 237, "radiation_max": 747, "UV_max": 7.0},
+    {"date": "2026-05-12", "outTemp_avg": 13.8, "outTemp_max": 20.7, "outTemp_min": 6.6, "outHumidity_avg": 65, "barometer_avg": 1020.3, "rain": 0.0, "wind_avg": 10.8, "wind_max": 28.1, "wind_dir": 239, "radiation_max": 760, "UV_max": 7.2},
+    {"date": "2026-05-13", "outTemp_avg": 13.6, "outTemp_max": 20.2, "outTemp_min": 7.2, "outHumidity_avg": 65, "barometer_avg": 1012.7, "rain": 0.0, "wind_avg": 10.6, "wind_max": 27.0, "wind_dir": 240, "radiation_max": 767, "UV_max": 7.2},
+    {"date": "2026-05-14", "outTemp_avg": 13.8, "outTemp_max": 20.6, "outTemp_min": 6.7, "outHumidity_avg": 65, "barometer_avg": 1011.7, "rain": 0.0, "wind_avg": 10.7, "wind_max": 27.0, "wind_dir": 242, "radiation_max": 775, "UV_max": 7.3},
+    {"date": "2026-05-15", "outTemp_avg": 13.8, "outTemp_max": 20.6, "outTemp_min": 7.1, "outHumidity_avg": 65, "barometer_avg": 1019.3, "rain": 0.0, "wind_avg": 10.9, "wind_max": 27.0, "wind_dir": 243, "radiation_max": 780, "UV_max": 7.3},
+    {"date": "2026-05-16", "outTemp_avg": 13.9, "outTemp_max": 20.6, "outTemp_min": 7.1, "outHumidity_avg": 65, "barometer_avg": 1020.3, "rain": 0.0, "wind_avg": 10.6, "wind_max": 27.4, "wind_dir": 244, "radiation_max": 784, "UV_max": 7.4},
+    {"date": "2026-05-17", "outTemp_avg": 13.2, "outTemp_max": 19.7, "outTemp_min": 7.0, "outHumidity_avg": 65, "barometer_avg": 1012.7, "rain": 0.0, "wind_avg": 10.6, "wind_max": 27.4, "wind_dir": 241, "radiation_max": 774, "UV_max": 7.3},
+    {"date": "2026-05-18", "outTemp_avg": 14.1, "outTemp_max": 21.1, "outTemp_min": 6.2, "outHumidity_avg": 65, "barometer_avg": 1011.7, "rain": 2.4, "wind_avg": 10.8, "wind_max": 28.4, "wind_dir": 240, "radiation_max": 769, "UV_max": 7.2},
+    {"date": "2026-05-19", "outTemp_avg": 15.9, "outTemp_max": 23.1, "outTemp_min": 7.6, "outHumidity_avg": 65, "barometer_avg": 1019.3, "rain": 0.0, "wind_avg": 10.9, "wind_max": 28.1, "wind_dir": 239, "radiation_max": 795, "UV_max": 7.5},
+    {"date": "2026-05-20", "outTemp_avg": 16.4, "outTemp_max": 23.2, "outTemp_min": 9.6, "outHumidity_avg": 65, "barometer_avg": 1020.3, "rain": 0.0, "wind_avg": 10.7, "wind_max": 28.1, "wind_dir": 237, "radiation_max": 779, "UV_max": 7.3},
+    {"date": "2026-05-21", "outTemp_avg": 17.1, "outTemp_max": 24.0, "outTemp_min": 9.7, "outHumidity_avg": 65, "barometer_avg": 1012.7, "rain": 0.0, "wind_avg": 10.9, "wind_max": 26.3, "wind_dir": 237, "radiation_max": 802, "UV_max": 7.5},
+    {"date": "2026-05-22", "outTemp_avg": 17.8, "outTemp_max": 24.8, "outTemp_min": 10.5, "outHumidity_avg": 65, "barometer_avg": 1011.7, "rain": 0.0, "wind_avg": 10.8, "wind_max": 27.0, "wind_dir": 238, "radiation_max": 794, "UV_max": 7.5},
+    {"date": "2026-05-23", "outTemp_avg": 18.4, "outTemp_max": 25.3, "outTemp_min": 11.3, "outHumidity_avg": 65, "barometer_avg": 1019.3, "rain": 0.0, "wind_avg": 10.8, "wind_max": 27.4, "wind_dir": 238, "radiation_max": 795, "UV_max": 7.5},
+    {"date": "2026-05-24", "outTemp_avg": 18.6, "outTemp_max": 25.4, "outTemp_min": 11.8, "outHumidity_avg": 65, "barometer_avg": 1020.3, "rain": 0.0, "wind_avg": 10.8, "wind_max": 27.0, "wind_dir": 240, "radiation_max": 808, "UV_max": 7.6},
+    {"date": "2026-05-25", "outTemp_avg": 18.5, "outTemp_max": 25.1, "outTemp_min": 11.8, "outHumidity_avg": 65, "barometer_avg": 1012.7, "rain": 0.0, "wind_avg": 10.7, "wind_max": 26.6, "wind_dir": 242, "radiation_max": 799, "UV_max": 7.5},
+    {"date": "2026-05-26", "outTemp_avg": 18.8, "outTemp_max": 25.7, "outTemp_min": 11.6, "outHumidity_avg": 65, "barometer_avg": 1011.7, "rain": 0.0, "wind_avg": 10.7, "wind_max": 27.0, "wind_dir": 242, "radiation_max": 813, "UV_max": 7.6},
+    {"date": "2026-05-27", "outTemp_avg": 18.7, "outTemp_max": 25.4, "outTemp_min": 12.2, "outHumidity_avg": 65, "barometer_avg": 1019.3, "rain": 2.4, "wind_avg": 10.6, "wind_max": 25.6, "wind_dir": 244, "radiation_max": 810, "UV_max": 7.6},
+    {"date": "2026-05-28", "outTemp_avg": 17.5, "outTemp_max": 23.9, "outTemp_min": 11.6, "outHumidity_avg": 65, "barometer_avg": 1020.3, "rain": 0.0, "wind_avg": 10.9, "wind_max": 26.3, "wind_dir": 241, "radiation_max": 807, "UV_max": 7.6},
+    {"date": "2026-05-29", "outTemp_avg": 17.1, "outTemp_max": 23.9, "outTemp_min": 10.4, "outHumidity_avg": 65, "barometer_avg": 1012.7, "rain": 0.0, "wind_avg": 10.9, "wind_max": 27.4, "wind_dir": 242, "radiation_max": 821, "UV_max": 7.7},
+    {"date": "2026-05-30", "outTemp_avg": 15.3, "outTemp_max": 21.6, "outTemp_min": 9.0, "outHumidity_avg": 65, "barometer_avg": 1011.7, "rain": 0.0, "wind_avg": 10.8, "wind_max": 26.6, "wind_dir": 240, "radiation_max": 819, "UV_max": 7.7},
+    {"date": "2026-05-31", "outTemp_avg": 15.2, "outTemp_max": 22.0, "outTemp_min": 8.1, "outHumidity_avg": 65, "barometer_avg": 1019.3, "rain": 0.0, "wind_avg": 10.7, "wind_max": 28.1, "wind_dir": 238, "radiation_max": 825, "UV_max": 7.8}
+  ]
+}

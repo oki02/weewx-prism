@@ -1,0 +1,18 @@
+# Local weewx test environment (e.g. with Colima or Docker Desktop): `npm run weewx`, or
+#   docker compose run --rm --build weewx
+# Renders the skin from ./skins/prism with fixed test data to ./test/output – the data and, if
+# skins/prism/www exists (npm run build:www), the website, exactly as on a real station.
+# The extension climate_extremes comes from the neighbouring repo weewx-climate-extremes
+# (folder next to this repo, or set CLIMATE_EXTREMES=/path); its tests run there.
+# PRISM_LANG=de renders the skin texts in German.
+services:
+  weewx:
+    build: ./test/weewx
+    image: prism-weewx-test
+    environment:
+      PRISM_LANG: ${PRISM_LANG:-en}
+    volumes:
+      - ./skins/prism:/data/skins/prism:ro
+      - ./bin/user/prism_site.py:/data/bin/user/prism_site.py:ro
+      - ${CLIMATE_EXTREMES:-../weewx-climate-extremes}/bin/user/climate_extremes.py:/data/bin/user/climate_extremes.py:ro
+      - ./test/output:/out

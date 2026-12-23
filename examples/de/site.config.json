@@ -1,0 +1,44 @@
+{
+  "$comment": "Beispiel für eine deutschsprachige Seite (wird in den Tests mitgeprüft: npm run test:de).",
+  "station": {
+    "name": "Beispiel-Wetterstation",
+    "short_name": "Beispielwetter",
+    "place": "Musterort",
+    "region": "Beispielland",
+    "country": "AT",
+    "latitude": 47.8,
+    "longitude": 13.04,
+    "altitude_m": 430,
+    "hardware": "Ecowitt GW1000 mit WS69-Außensensor",
+    "software": "WeeWX 5",
+    "data_since": "2025-01-01",
+    "update_interval_min": 1,
+    "url": "https://wetter.example.com",
+    "language": "de-AT",
+    "timezone": "Europe/Vienna"
+  },
+  "texts": {
+    "description": "Beispiel-Wetterstation Musterort: aktuelle Temperatur, Luftfeuchte, Luftdruck, Wind, Regen, UV und Sonnenstrahlung, jede Minute aktualisiert.",
+    "about": "Private Wetterstation in Musterort (430 m über NN). Die Aufzeichnung läuft seit 01.01.2025.",
+    "about_measurements": "Gemessen werden Temperatur, Luftfeuchte, Luftdruck, Wind und Niederschlag. Dazu kommen UV-Index und Sonnenstrahlung."
+  },
+  "theme": { "color": "#1b6fb3" },
+  "features": {
+    "archive": true,
+    "almanac": true,
+    "legacy_redirects": true,
+    "smart_home_api": "/JSON/current_v2.json",
+    "webcam": {
+      "enabled": true,
+      "live_image": "/img/cam/latest.jpg",
+      "live_widths": [720, 1080, 1440],
+      "refresh_s": 60,
+      "timelapse_url": "https://cdn.example.com/timelapse/{DD}{MM}{YYYY}.mp4",
+      "timelapse_since": "2025-01-01"
+    }
+  },
+  "legal": {
+    "imprint": "content/impressum.html",
+    "privacy": "content/datenschutz.html"
+  }
+}

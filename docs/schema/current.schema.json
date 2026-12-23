@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/oki02/weewx-prism/main/docs/schema/current.schema.json",
+  "title": "/v2/current.json",
+  "type": "object",
+  "required": ["schema_version", "generated", "station", "units", "current", "trend", "today", "almanac"],
+  "$defs": {
+    "num": { "type": ["number", "null"] },
+    "ts": { "type": ["integer", "null"], "minimum": 1500000000 },
+    "minmax": {
+      "type": "object",
+      "properties": { "min": { "$ref": "#/$defs/num" }, "max": { "$ref": "#/$defs/num" } }
+    }
+  },
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated": { "type": "integer", "minimum": 1500000000 },
+    "station": {
+      "type": "object",
+      "required": ["name", "location", "latitude", "longitude", "altitude_m", "archive_interval_s"],
+      "properties": {
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "latitude": { "type": "number", "minimum": -90, "maximum": 90 },
+        "longitude": { "type": "number", "minimum": -180, "maximum": 180 },
+        "altitude_m": { "type": "number" },
+        "hardware": { "type": "string" },
+        "data_since": { "type": "string", "format": "date" },
+        "archive_interval_s": { "type": "integer", "minimum": 60 }
+      }
+    },
+    "units": {
+      "type": "object",
+      "required": ["temperature", "humidity", "pressure", "speed", "rain"],
+      "additionalProperties": { "type": "string" }
+    },
+    "current": {
+      "type": "object",
+      "required": ["outTemp", "outHumidity", "barometer", "windSpeed", "windDir", "rainRate"],
+      "properties": {
+        "outTemp": { "$ref": "#/$defs/num" },
+        "outHumidity": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "windDir": { "type": ["number", "null"], "minimum": 0, "maximum": 360 },
+        "windDirText": { "type": ["string", "null"] }
+      },
+      "additionalProperties": { "type": ["number", "string", "null"] }
+    },
+    "trend": {
+      "type": "object",
+      "required": ["time_delta_s"],
+      "properties": { "time_delta_s": { "type": "integer" } },
+      "additionalProperties": { "$ref": "#/$defs/num" }
+    },
+    "today": {
+      "type": "object",
+      "required": ["outTemp", "wind", "rain"],
+      "properties": {
+        "outTemp": {
+          "type": "object",
+          "required": ["min", "min_time", "max", "max_time"],
+          "properties": {
+            "min": { "$ref": "#/$defs/num" }, "max": { "$ref": "#/$defs/num" },
+            "min_time": { "$ref": "#/$defs/ts" }, "max_time": { "$ref": "#/$defs/ts" }
+          }
+        }
+      },
+      "additionalProperties": { "type": "object" }
+    },
+    "almanac": {
+      "type": "object",
+      "properties": { "sunrise": { "$ref": "#/$defs/ts" }, "sunset": { "$ref": "#/$defs/ts" } }
+    }
+  }
+}

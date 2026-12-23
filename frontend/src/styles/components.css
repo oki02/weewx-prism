@@ -1,0 +1,151 @@
+/* Styles of the web components (wx-hero, wx-tile, wx-chart). */
+
+/* Hero */
+wx-hero {
+  display: block;
+  padding: calc(var(--pad) * 1.25) var(--pad) var(--pad);
+  text-align: center;
+}
+.hero__place {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+.hero__temp {
+  margin: 0;
+  font-size: clamp(4.5rem, 22vw, 7rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.hero__unit {
+  font-size: 0.4em;
+  vertical-align: super;
+  margin-left: 0.05em;
+  color: var(--text-muted);
+}
+.hero__cond {
+  margin: 6px 0 var(--pad);
+  color: var(--text-muted);
+}
+.hero__range {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding-top: var(--pad);
+  border-top: 1px solid var(--glass-border);
+}
+.hero__range dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+.hero__range dd {
+  margin: 2px 0 0;
+  font-size: clamp(0.95rem, 4vw, 1.1rem);
+  white-space: nowrap;
+}
+.hero__range dd.t {
+  font-size: 0.75rem;
+  color: var(--text-faint);
+}
+.hi {
+  color: var(--hi);
+}
+.lo {
+  color: var(--lo);
+}
+
+/* Tile */
+.tile {
+  display: block;
+  padding: 14px var(--pad);
+  min-height: 112px;
+}
+.tile__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.tile__value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 8px 0 4px;
+  font-size: 1.75rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+.tile__unit {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.tile__sub {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-faint);
+}
+.tile__arrow {
+  width: 22px;
+  height: 22px;
+  align-self: center;
+  margin-right: 4px;
+}
+.tile__trend {
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--glass-bg-strong);
+  white-space: nowrap;
+}
+.tile__trend--up::before {
+  content: '↗ ';
+}
+.tile__trend--down::before {
+  content: '↘ ';
+}
+.tile__trend--flat::before {
+  content: '→ ';
+}
+
+/* Chart */
+.chart {
+  display: block;
+  padding: 12px 8px 4px;
+  min-height: 248px;
+}
+.chart__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 8px;
+  min-height: 24px;
+}
+.chart__expand {
+  margin: -6px -2px -6px 0;
+}
+.chart__title {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.chart .apexcharts-tooltip.apexcharts-theme-dark {
+  background: rgb(10 30 55 / 0.85);
+  border: 1px solid var(--glass-border);
+}
+.hero__pct {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-faint);
+}

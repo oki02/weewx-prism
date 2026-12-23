@@ -1,0 +1,32 @@
+name: Release
+# On a version tag (git tag v0.1.0 && git push origin v0.1.0): build the website, package
+# weewx-prism.zip (skin + prebuilt website + installer) and attach it to a GitHub release.
+# Users install it with:
+#   weectl extension install https://github.com/oki02/weewx-prism/releases/latest/download/weewx-prism.zip
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Version in install.py and skin.conf matches the tag
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          grep -q "VERSION = '$v'" install.py || { echo "install.py VERSION is not $v"; exit 1; }
+          grep -q "SKIN_VERSION = $v" skins/prism/skin.conf || { echo "skin.conf SKIN_VERSION is not $v"; exit 1; }
+          grep -q "VERSION = '$v'" bin/user/prism_site.py || { echo "prism_site.py VERSION is not $v"; exit 1; }
+      - run: ./scripts/package-release.sh
+      - name: Create the release with the package
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" release/weewx-prism.zip --clobber

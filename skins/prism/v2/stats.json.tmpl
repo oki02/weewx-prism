@@ -1,0 +1,65 @@
+#encoding UTF-8
+## /v2/stats.json — climate days per year, records (all-time and current year), heat statistics.
+## Thresholds below; rain day = daily sum >= 0.1 mm. Definition texts: lang/<lang>.conf.
+#import json
+#include "v2/helpers.inc"
+#set global $DESERT = (35.0, 'degree_C', 'group_temperature')
+#set global $HOT = (30.0, 'degree_C', 'group_temperature')
+#set global $SUMMER = (25.0, 'degree_C', 'group_temperature')
+#set global $COLD = (10.0, 'degree_C', 'group_temperature')
+#set global $FROST = (-0.1, 'degree_C', 'group_temperature')
+#set global $RAINDAY = (0.1, 'mm', 'group_rain')
+#set global $c = lambda v: 'null' if (v is None or v.raw is None) else str(int(v.raw))
+##
+#def records($sp)
+{
+      "outTemp_max": {"value": $n($sp.outTemp.max), "time": $t($sp.outTemp.maxtime)},
+      "outTemp_min": {"value": $n($sp.outTemp.min), "time": $t($sp.outTemp.mintime)},
+      "dewpoint_max": {"value": $n($sp.dewpoint.max), "time": $t($sp.dewpoint.maxtime)},
+      "dewpoint_min": {"value": $n($sp.dewpoint.min), "time": $t($sp.dewpoint.mintime)},
+      "outHumidity_min": {"value": $n($sp.outHumidity.min, '%.0f'), "time": $t($sp.outHumidity.mintime)},
+      "barometer_max": {"value": $n($sp.barometer.max), "time": $t($sp.barometer.maxtime)},
+      "barometer_min": {"value": $n($sp.barometer.min), "time": $t($sp.barometer.mintime)},
+      "wind_max": {"value": $n($sp.wind.max), "time": $t($sp.wind.maxtime), "dir": $n($sp.wind.gustdir, '%.0f')},
+      "rainRate_max": {"value": $n($sp.rainRate.max), "time": $t($sp.rainRate.maxtime)},
+      "rain_day_max": {"value": $n($sp.rain.maxsum), "time": $t($sp.rain.maxsumtime)},
+      "UV_max": {"value": $n($sp.UV.max), "time": $t($sp.UV.maxtime)},
+      "radiation_max": {"value": $n($sp.radiation.max, '%.0f'), "time": $t($sp.radiation.maxtime)}
+    }#slurp
+#end def
+##
+#def climate($sp)
+{"ice_days": $c($sp.outTemp.max_le($FROST)), "frost_days": $c($sp.outTemp.min_le($FROST)), "cold_days": $c($sp.outTemp.max_le($COLD)), "summer_days": $c($sp.outTemp.max_ge($SUMMER)), "hot_days": $c($sp.outTemp.max_ge($HOT)), "desert_days": $c($sp.outTemp.max_ge($DESERT)), "rain_days": $c($sp.rain.sum_ge($RAINDAY))}#slurp
+#end def
+{
+  "schema_version": $Extras.schema_version,
+  "generated": $current.dateTime.raw,
+  "units": {
+    "temperature": $s($unit.label.outTemp.strip()), "pressure": $s($unit.label.barometer.strip()),
+    "speed": $s($unit.label.windSpeed.strip()), "rain": $s($unit.label.rain.strip()),
+    "rain_rate": $s($unit.label.rainRate.strip()), "radiation": $s($unit.label.radiation.strip()),
+    "humidity": "%"
+  },
+  "definitions": {
+    "ice_day": $s($gettext('def_ice_day')),
+    "frost_day": $s($gettext('def_frost_day')),
+    "cold_day": $s($gettext('def_cold_day')),
+    "summer_day": $s($gettext('def_summer_day')),
+    "hot_day": $s($gettext('def_hot_day')),
+    "desert_day": $s($gettext('def_desert_day')),
+    "rain_day": $s($gettext('def_rain_day')),
+    "tropical_night": $s($gettext('def_tropical_night')),
+    "heatwave": $s($gettext('def_heatwave'))
+  },
+  "records": {
+    "alltime": $records($alltime),
+    "year": $records($year)
+  },
+  "years": [
+#set $yrs = list($alltime.years())
+#for $i, $yr in enumerate($yrs)
+    {"year": $yr.start.format('%Y'), "outTemp_avg": $n($yr.outTemp.avg), "outTemp_max": $n($yr.outTemp.max), "outTemp_min": $n($yr.outTemp.min), "rain": $n($yr.rain.sum), "climate": $climate($yr)}#if $i < len($yrs) - 1 then ',' else ''#
+#end for
+  ],
+  "extremes": $json.dumps($extremes, ensure_ascii=False)
+}

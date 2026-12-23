@@ -1,0 +1,208 @@
+/* Layout – Mobile First. Breakpoints: 600px (2→3 columns), 900px (Desktop). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--sky-1);
+}
+
+/* Sky as a fixed layer (instead of background-attachment: fixed, which does not work on iOS) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  /* large viewport height: showing/hiding the address bar (iOS/Android) does not change the layer */
+  height: 100lvh;
+  z-index: -1;
+  will-change: transform;
+  background: linear-gradient(165deg, var(--sky-1) 0%, var(--sky-2) 55%, var(--sky-3) 100%);
+  transition: background 1.2s ease;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--gap));
+}
+
+a {
+  color: inherit;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--gap);
+  display: grid;
+  gap: var(--gap);
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  padding: 4px 4px 0;
+}
+.topbar h1 {
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin: 0;
+}
+.topbar .updated {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  background: var(--glass-bg-strong);
+}
+.badge--warn {
+  background: var(--warn);
+  color: #3b2a00;
+}
+
+/* Grid of the value tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.col,
+.charts {
+  display: grid;
+  gap: var(--gap);
+}
+section > h2 {
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 8px 4px var(--gap);
+}
+/* In grid sections `gap` already provides the spacing */
+.block > h2,
+.home-stats > h2 {
+  margin-bottom: 0;
+}
+
+/* Static station text (for people and crawlers without JS) */
+.about {
+  padding: var(--pad);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.about h2 {
+  color: var(--text);
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+.about p {
+  margin: 0 0 8px;
+}
+
+/* Bottom navigation (mobile), becomes the top navigation from 900px */
+.nav {
+  position: fixed;
+  left: var(--gap);
+  right: var(--gap);
+  bottom: calc(var(--gap) + env(safe-area-inset-bottom));
+  height: var(--nav-h);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 10;
+  border-radius: 999px;
+}
+.nav a {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 56px;
+  padding: 6px 8px;
+  font-size: 0.7rem;
+  text-decoration: none;
+  color: var(--text-muted);
+  border-radius: 999px;
+}
+.nav a[aria-current='page'] {
+  color: var(--text);
+  background: var(--glass-active);
+}
+.nav svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (min-width: 600px) {
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  body {
+    padding-bottom: var(--gap);
+  }
+  .app {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    padding-top: calc(var(--nav-h) + var(--gap) * 2);
+  }
+  .topbar,
+  .about {
+    grid-column: 1 / -1;
+  }
+  .nav {
+    top: var(--gap);
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(640px, calc(100% - 2 * var(--gap)));
+  }
+  .nav a {
+    grid-auto-flow: column;
+    font-size: 0.85rem;
+    gap: 6px;
+  }
+  .nav svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    transition: none;
+  }
+}
+
+/* Page changes: cross-fade instead of a brief blank page (cross-document view transitions).
+   Bottom navigation and header stay in place; no motion with "reduced motion". */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

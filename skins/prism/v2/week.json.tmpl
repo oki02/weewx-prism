@@ -1,0 +1,10 @@
+#encoding UTF-8
+## /v2/week.json — last 7 days, hourly means, rain per 6 h.
+#include "v2/series.inc"
+#set $sp = $span($day_delta=7)
+{
+$head($sp, 3600, 21600)
+  "series": {
+$short_series($sp, 3600, 21600)
+  }
+}
