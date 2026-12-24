@@ -136,6 +136,7 @@ details[open] > summary { margin-bottom: 10px; }
 /* Home page: webcam, one year ago, statistics */
 .card { padding: var(--pad); border-radius: var(--radius); }
 .card h2, .card summary { margin: 0 0 8px; font-size: 0.95rem; font-weight: 600; }
+details.card:not([open]) > summary { margin-bottom: 0; } /* collapsed: text vertically centred */
 .card img { width: 100%; height: auto; border-radius: var(--radius-sm); margin-top: 8px; }
 .card a { color: var(--text); }
 .card__sub { margin: 0 0 6px; font-size: 0.8rem; color: var(--text-muted); }
