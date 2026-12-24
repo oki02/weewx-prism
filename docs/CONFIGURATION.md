@@ -59,6 +59,7 @@ All options are optional.
 | `almanac` | `true` | sun & moon page |
 | `legacy_redirects` | `false` | redirect pages for the URLs of the Seasons/Standard skins (`week.html`, `month-YYYY-MM.html` …) – when Prism replaces an existing site |
 | `imprint`, `privacy` | – | HTML snippets (from `<h2>` on) for an imprint and a privacy page, path relative to `WEEWX_ROOT`, e.g. `prism/imprint.html`. Leave out → no page. Some countries require an imprint for any website |
+| `footer_links` | all | which links the footer shows, and in which order – see [below](#footer_links--links-in-the-footer) |
 | `data_license` | – | license of your data in the schema.org `Dataset`, e.g. `https://creativecommons.org/licenses/by/4.0/` |
 | `noindex` | `false` | `true`: keep search engines out (test or beta copies) |
 | `enable` | `true` | `false`: only the data is generated (if you build and host the website yourself) |
@@ -102,6 +103,28 @@ counted without cookies until they accept cookies in a banner.
             [[[[links]]]]
                 Blitzortung = https://map.blitzortung.org/
 ```
+
+### `footer_links` – links in the footer
+
+Selection and order of the footer links, directly in `[[[Site]]]` (before the first `[[[[…]]]]` section):
+
+```ini
+        [[[Site]]]
+            footer_links = imprint, privacy, links
+```
+
+| Name | Link |
+|---|---|
+| `archive`, `almanac` | archive, sun & moon |
+| `imprint`, `privacy` | imprint, privacy page |
+| `api` | your JSON API (`smart_home_api`) |
+| `llms` | `llms.txt` |
+| `links` | all your own links from `[[[[links]]]]` |
+
+Without the option all of them are shown, in this order; an empty value (`footer_links = ""`) shows none.
+Links to pages that are switched off are left out. The option only affects the footer: the pages still exist and
+stay linked on the "More" page. An unknown name is reported in the weewx log and the website is not updated.
+If your country requires an imprint, keep it in the list – it usually has to be reachable from every page.
 
 ### `[[[[texts]]]]` – replace texts of the website
 
@@ -158,6 +181,7 @@ with delete – the folder also holds the weewx data (`scripts/deploy.sh` does i
 | `theme` | `color` |
 | `features` | `archive`, `almanac`, `legacy_redirects`, `smart_home_api`, `webcam` { `enabled`, `live_image`, `live_widths` [list], `refresh_s`, `timelapse_url`, `timelapse_since` }, `analytics.matomo` { `url`, `site_id`, `cookie_domain`, `require_consent`, `privacy_url` } |
 | `links` | `[{ "label": "Blitzortung", "url": "https://map.blitzortung.org/" }]` |
+| `footer_links` | list of names, e.g. `["imprint", "privacy", "links"]` |
 | `legal` | `imprint`, `privacy`: paths relative to the site folder |
 | `seo` | `noindex` |
 | `i18n` | replaced texts, e.g. `{ "home": { "h1": "Weather in {{station.place}}" } }` |

@@ -349,6 +349,17 @@ test('fixing the background (More): applies at once, on all pages and stays desp
   await expect(page.locator('html')).toHaveAttribute('data-sky', auto);
 });
 
+test('footer without footer_links shows all enabled links', async ({ page }) => {
+  await page.goto('./');
+  const hrefs = await page.locator('.footer__links a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  const f = site.features;
+  expect(hrefs).toEqual([
+    f.archive && './archiv.html', f.almanac && './astronomie.html',
+    site.legal?.imprint && './impressum.html', site.legal?.privacy && './datenschutz.html',
+    f.smart_home_api && './info.html#smart-home-api', '/llms.txt', ...(site.links ?? []).map((l) => l.url),
+  ].filter(Boolean));
+});
+
 test('footer names the design (Prism)', async ({ page }) => {
   await open(page, 'impressum.html');
   await expect(page.locator('footer.footer')).toContainText(t('footer.design'));

@@ -254,17 +254,31 @@ def nav(site, current, base):
     return '<nav class="nav glass glass--strong" aria-label="%s">%s</nav>' % (esc(t('nav.label')), ''.join(items))
 
 
+# Names for the option footer_links, in the default order
+FOOTER_LINKS = ('archive', 'almanac', 'imprint', 'privacy', 'api', 'llms', 'links')
+FOOTER_PAGES = {'archiv.html': 'archive', 'astronomie.html': 'almanac', 'impressum.html': 'imprint', 'datenschutz.html': 'privacy'}
+
+
 def footer(site, data_root):
     t = make_t(site)
     s = site['station']
-    pages = ['<a href="./%s">%s</a>' % (p['file'], esc(t(p['label'])))
-             for p in enabled_pages(site) if not p.get('nav') and not p.get('standalone')]
-    api = ['<a href="./info.html#smart-home-api">%s</a>' % esc(t('footer.json_api'))] if site['features'].get('smart_home_api') else []
-    links = ['<a href="%s" rel="noopener">%s</a>' % (esc(link['url']), esc(link['label'])) for link in site.get('links') or []]
+    # Name → links; what is switched off (no page, no API) is missing here
+    groups = {FOOTER_PAGES[p['file']]: ['<a href="./%s">%s</a>' % (p['file'], esc(t(p['label'])))]
+              for p in enabled_pages(site) if p['file'] in FOOTER_PAGES}
+    if site['features'].get('smart_home_api'):
+        groups['api'] = ['<a href="./info.html#smart-home-api">%s</a>' % esc(t('footer.json_api'))]
+    groups['llms'] = ['<a href="%sllms.txt">llms.txt</a>' % data_root]
+    groups['links'] = ['<a href="%s" rel="noopener">%s</a>' % (esc(link['url']), esc(link['label'])) for link in site.get('links') or []]
+    names = site.get('footer_links')
+    names = FOOTER_LINKS if names is None else names
+    unknown = [n for n in names if n not in FOOTER_LINKS]
+    if unknown:
+        raise ValueError('footer_links: unknown name %s (possible: %s)' % (', '.join(map(str, unknown)), ', '.join(FOOTER_LINKS)))
+    links = [link for n in names for link in groups.get(n, [])]
     parts = [esc(x) for x in (s.get('name'), s.get('hardware'), s.get('software')) if x]
     return '<footer class="footer">\n    <p>%s</p>\n    <p class="footer__links">%s</p>\n  </footer>' % (
         ' · '.join(parts + [esc(t('footer.design'))]),
-        ' · '.join(pages + api + ['<a href="%sllms.txt">llms.txt</a>' % data_root] + links))
+        ' · '.join(links))
 
 
 def conditionals(page_html, site):
@@ -506,6 +520,8 @@ def site_from_weewx(report, station=None, weewx_root='.', weewx_version='5'):
         'links': [{'label': k, 'url': v} for k, v in (cfg.get('links') or {}).items()],
         'legal': {k: cfg.get(k) for k in ('imprint', 'privacy') if cfg.get(k)},
     }
+    if cfg.get('footer_links') is not None:
+        site['footer_links'] = _list(cfg['footer_links'])  # empty → no links
     if extras.get('smart_home_api'):
         site['features']['smart_home_api'] = extras['smart_home_api']
     cam = cfg.get('webcam') or {}
