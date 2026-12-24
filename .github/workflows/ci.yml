@@ -1,6 +1,8 @@
 name: CI
 on:
+  # Only main: branches with a pull request are tested by pull_request (otherwise everything runs twice)
   push:
+    branches: [main]
   pull_request:
 
 jobs:

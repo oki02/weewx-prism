@@ -175,6 +175,9 @@ test('desktop: temperature across the full width with the webcam on the right, m
     // mobile: webcam card before the readings
     const [card, tiles] = await Promise.all([page.locator('#webcam-card').boundingBox(), page.locator('#tiles').boundingBox()]);
     expect(card.y).toBeLessThan(tiles.y);
+    // collapsed: the label is vertically centred in the card
+    const label = await page.locator('#webcam-card summary').boundingBox();
+    expect(Math.abs((label.y + label.height / 2) - (card.y + card.height / 2))).toBeLessThanOrEqual(1);
   }
 });
 

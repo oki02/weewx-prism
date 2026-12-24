@@ -39,6 +39,7 @@ c["StdReport"]["Prism"] = {
         "archive": "true",
         "almanac": "true",
         "imprint": "prism/imprint.html",
+        "footer_links": ["links", "imprint", "almanac"],
         "links": {"Blitzortung": "https://map.blitzortung.org/"},
         "webcam": {"enabled": "false"},
     },

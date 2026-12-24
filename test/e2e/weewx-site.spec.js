@@ -25,6 +25,11 @@ test('weewx renders the website with the settings from weewx.conf', async ({ pag
   await expect(footer).toContainText('Example Weather Station');
   await expect(footer).toContainText('Ecowitt GW1000 (WS69)');
   await expect(footer.getByRole('link', { name: 'Blitzortung' })).toHaveAttribute('href', 'https://map.blitzortung.org/');
+  // footer_links: only these, in this order; the archive page still exists and is linked on "More"
+  await expect(footer.locator('.footer__links a')).toHaveCount(3);
+  expect(await footer.locator('.footer__links a').evaluateAll((as) => as.map((a) => a.getAttribute('href'))))
+    .toEqual(['https://map.blitzortung.org/', './impressum.html', './astronomie.html']);
+  expect(await (await page.request.get(`${BASE}info.html`)).text()).toContain('href="./archiv.html"');
   // webcam = false → no webcam page in the navigation; home link at the domain root
   await expect(page.locator('nav a[href="./webcam.html"]')).toHaveCount(0);
   await expect(page.locator('nav a').first()).toHaveAttribute('href', './');
