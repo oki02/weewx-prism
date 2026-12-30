@@ -1,6 +1,6 @@
 // Webcam: live image (uploaded by the camera) and time-lapse videos (one per day).
 import { loaded, site } from '../page.js';
-import { camTime, camTimeText, loadCam, loadedUrl } from '../core/webcam.js';
+import { camTime, camTimeText, loadCam, loadedUrl, safeUrl } from '../core/webcam.js';
 import { initCamZoom } from '../core/cam-dialog.js';
 import { t } from '../core/i18n.js';
 
@@ -25,11 +25,12 @@ setInterval(() => document.visibilityState === 'visible' && refreshLive(), cfg.r
 // Time-lapse: one video per day, starting yesterday
 const yesterday = new Date(Date.now() - 864e5);
 const tl = $('#tl-date');
-if (cfg.timelapse_url) {
+if (cfg.timelapse_url && safeUrl(cfg.timelapse_url)) {
   Object.assign(tl, { min: cfg.timelapse_since, max: ymd(yesterday), value: ymd(yesterday) });
   const setVideo = () => {
     const [Y, M, D] = tl.value.split('-');
-    $('#tl-video').src = cfg.timelapse_url.replace('{DD}', D).replace('{MM}', M).replace('{YYYY}', Y);
+    const url = cfg.timelapse_url.replace('{DD}', D).replace('{MM}', M).replace('{YYYY}', Y);
+    if (safeUrl(url)) $('#tl-video').src = url;
   };
   tl.addEventListener('change', setVideo);
   setVideo();
