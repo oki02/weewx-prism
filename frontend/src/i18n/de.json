@@ -368,7 +368,8 @@
     "h1": "Datenschutzerklärung"
   },
   "widget": {
-    "title": "Wetter-Widget {{station.place}}"
+    "title": "Wetter-Widget {{station.place}}",
+    "footer": "Mehr unter {{station.url}}"
   },
   "consent": {
     "label": "Einwilligung Reichweitenmessung",

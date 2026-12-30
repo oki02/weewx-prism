@@ -1,11 +1,12 @@
 // E2E tests of the sub pages against the data rendered in the weewx container.
 import { test, expect } from '@playwright/test';
 import { readFileSync, existsSync } from 'node:fs';
-import { site, t, fmt, reEsc, legalHeading, EXTERNAL } from './site.js';
+import { site, t, fmt, reEsc, legalHeading, EXTERNAL, LOCALE, TZ } from './site.js';
 
 const read = (f) => JSON.parse(readFileSync(`test/output/v2/${f}`, 'utf8'));
 const current = read('current.json');
 const stats = read('stats.json');
+const almanac = read('almanac.json');
 
 /** Opens a page with a fresh clock, collects JS errors and blocks external services. */
 async function open(page, path, mock) {
@@ -168,9 +169,37 @@ test('navigation marks the current page', async ({ page }) => {
   await expect(page).toHaveURL(/verlauf\.html/);
 });
 
-test('widget shows the temperature', async ({ page }) => {
-  await open(page, 'widget.html');
-  await expect(page.getByTestId('widget')).toContainText(fmt(current.current.outTemp, 1));
+test('widget shows the same data as the station site', async ({ page }) => {
+  const errors = await open(page, 'widget.html');
+  const hm = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit', timeZone: TZ });
+  // Current values like the tiles, with a trend arrow only for a real trend (±0.05)
+  await expect(page.getByTestId('widget-temp')).toContainText(fmt(current.current.outTemp, 1));
+  await expect(page.getByTestId('widget-hum')).toContainText(fmt(current.current.outHumidity, 0));
+  await expect(page.getByTestId('widget-baro')).toContainText(fmt(current.current.barometer, 1));
+  for (const [testid, tr] of [['widget-temp', current.trend.outTemp], ['widget-baro', current.trend.barometer]]) {
+    const cls = tr > 0.05 ? 'up' : tr < -0.05 ? 'down' : 'flat';
+    const arrow = page.getByTestId(testid).locator('.widget__trend');
+    if (cls === 'flat') await expect(arrow).toHaveCount(0);
+    else {
+      await expect(arrow).toHaveAttribute('class', new RegExp(`widget__trend--${cls}`));
+      await expect(arrow).toHaveAttribute('title', t('tiles.trend', { h: Math.round(current.trend.time_delta_s / 3600) }));
+    }
+  }
+  // Report time, sun and moon: rise/set, phase name (tooltip) and illumination
+  const dt = new Intl.DateTimeFormat(LOCALE, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: TZ });
+  await expect(page.getByTestId('widget-time')).toHaveText(dt.format(current.generated * 1000));
+  await expect(page.getByTestId('widget-sun')).toContainText(hm.format(almanac.sun.rise * 1000));
+  await expect(page.getByTestId('widget-sun')).toContainText(hm.format(almanac.sun.set * 1000));
+  await expect(page.getByTestId('widget-moon')).toContainText(hm.format(almanac.moon.rise * 1000));
+  await expect(page.getByTestId('widget-moon')).toContainText(hm.format(almanac.moon.set * 1000));
+  await expect(page.getByTestId('widget-moon-pct')).toHaveText(`${almanac.moon.fullness} %`);
+  await expect(page.getByTestId('widget-moon-pct')).toHaveAttribute('title', t('almanac.phases')[almanac.moon.phase_index]);
+  // Station name; the footer link text only when a station URL is configured
+  await expect(page.getByTestId('widget')).toContainText(site.station.name);
+  const foot = page.locator('.widget__foot');
+  if (site.station.url) await expect(foot).toHaveText(t('widget.footer'));
+  else await expect(foot).toHaveCount(0);
+  expect(errors).toEqual([]);
 });
 
 test('SEO: title, description, JSON-LD, redirects, sitemap', async ({ request }) => {

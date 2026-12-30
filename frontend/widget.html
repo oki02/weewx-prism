@@ -9,9 +9,32 @@
 </head>
 <body>
   <a class="widget glass glass--strong" id="widget" href="{{station.url}}" target="_blank" rel="noopener" data-testid="widget">
-    <span class="widget__place">{{station.place}}</span>
-    <span class="widget__temp" id="w-temp">–</span>
-    <span class="widget__meta" id="w-meta"></span>
+    <div class="widget__head">
+      <span class="widget__place">{{station.name}}</span>
+      <span class="widget__time" id="w-time" data-testid="widget-time">–</span>
+    </div>
+    <div class="widget__astro">
+      <span class="widget__sun" id="w-sun" data-testid="widget-sun"></span>
+      <span class="widget__moon" id="w-moon" data-testid="widget-moon"></span>
+    </div>
+    <div class="widget__data">
+      <div class="widget__col">
+        <span class="widget__label">{{t.hero.temperature}}</span>
+        <span class="widget__value" id="w-temp" data-testid="widget-temp">–</span>
+        <span class="widget__unit" id="w-temp-unit"></span>
+      </div>
+      <div class="widget__col">
+        <span class="widget__label">{{t.tiles.outHumidity}}</span>
+        <span class="widget__value" id="w-hum" data-testid="widget-hum">–</span>
+        <span class="widget__unit" id="w-hum-unit"></span>
+      </div>
+      <div class="widget__col">
+        <span class="widget__label">{{t.tiles.barometer}}</span>
+        <span class="widget__value" id="w-baro" data-testid="widget-baro">–</span>
+        <span class="widget__unit" id="w-baro-unit"></span>
+      </div>
+    </div>
+    <!-- @if station.url --><p class="widget__foot">{{t.widget.footer}}</p><!-- @endif -->
   </a>
 </body>
 </html>
