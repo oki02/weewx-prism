@@ -1,7 +1,7 @@
 {
   "name": "weewx-prism",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Prism: a data-only weewx skin plus a fast static glass-design website for your weather station",
   "scripts": {

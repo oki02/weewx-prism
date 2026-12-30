@@ -14,7 +14,7 @@ import os
 
 from weecfg.extension import ExtensionInstaller
 
-VERSION = '0.1.0'
+VERSION = '0.1.1'
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

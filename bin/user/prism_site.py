@@ -35,7 +35,7 @@ import time
 from datetime import date
 from urllib.parse import urlparse
 
-VERSION = '0.1.0'
+VERSION = '0.1.1'
 
 # ---------------------------------------------------------------------------------------------
 # Configuration and UI texts
