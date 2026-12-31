@@ -110,10 +110,22 @@ details[open] > summary { margin-bottom: 10px; }
 /* Widget */
 .widget-page, .widget-page body { background: transparent; min-height: 0; padding: 0; margin: 0; }
 .widget-page body::before { display: none; }
-.widget { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 12px; padding: 14px 18px; border-radius: var(--radius); color: var(--text); text-decoration: none; font-family: var(--font); background: linear-gradient(160deg, var(--sky-1), var(--sky-2)); }
-.widget__place { font-weight: 600; }
-.widget__temp { grid-row: span 2; font-size: 2.2rem; font-weight: 300; font-variant-numeric: tabular-nums; }
-.widget__meta { font-size: 0.78rem; color: var(--text-muted); }
+.widget { display: flex; flex-direction: column; gap: 8px; width: 350px; margin: 0 auto; padding: 12px 16px; border-radius: var(--radius); color: var(--text); text-decoration: none; font-family: var(--font); background: linear-gradient(160deg, var(--sky-1), var(--sky-2)); }
+.widget__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1px 10px; }
+.widget__place { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.widget__time { font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; margin-left: auto; }
+.widget__astro { display: flex; flex-wrap: wrap; gap: 2px 12px; min-height: 19px; font-size: 0.75rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.widget__sun, .widget__moon { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.widget__sun[hidden], .widget__moon[hidden] { display: none; }
+.widget__astro svg { width: 14px; height: 14px; opacity: 0.85; flex: none; }
+.widget__data { display: flex; border-top: 1px solid var(--glass-border); padding-top: 8px; }
+.widget__col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0 4px; text-align: center; }
+.widget__col + .widget__col { border-left: 1px solid var(--glass-border); }
+.widget__label { font-size: 0.72rem; color: var(--text-muted); }
+.widget__value { font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.widget__unit { font-size: 0.72rem; color: var(--text-muted); }
+.widget__trend { font-weight: 400; }
+.widget__foot { margin: 0; font-size: 0.72rem; color: var(--text-muted); text-align: center; }
 
 @media (min-width: 600px) {
   .summary, .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }

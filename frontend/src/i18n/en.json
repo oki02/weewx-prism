@@ -369,7 +369,8 @@
     "h1": "Privacy policy"
   },
   "widget": {
-    "title": "Weather widget {{station.place}}"
+    "title": "Weather widget {{station.place}}",
+    "footer": "More at {{station.url}}"
   },
   "consent": {
     "label": "Consent to visitor statistics",
