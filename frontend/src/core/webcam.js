@@ -30,6 +30,12 @@ let variantsMissing = false; // one 404 → only the full image for the rest of 
 /** latest.jpg + 640 → latest-640.jpg */
 export const variantUrl = (url, w) => url.replace(/(\.\w+)$/, `-${w}$1`);
 
+/** Only http(s), data: and relative URLs – blocks javascript: &c. from the config. */
+export const safeUrl = (u) => {
+  const s = String(u);
+  return !/^[a-z][a-z0-9+.-]*:/i.test(s) || /^(https?|data):/i.test(s);
+};
+
 /**
  * Loads the live image into `img`. Cache buster per refresh interval.
  * @param {HTMLImageElement} img
@@ -39,6 +45,7 @@ export const variantUrl = (url, w) => url.replace(/(\.\w+)$/, `-${w}$1`);
 export function loadCam(img, cam, { onload, onerror, initial = false } = {}) {
   const t = Math.floor(Date.now() / (cam.refresh_s * 1000));
   const full = `${cam.live_image}?t=${t}`;
+  if (!safeUrl(cam.live_image)) { onerror?.(img); return; }
   const widths = variantsMissing ? [] : cam.live_widths ?? [];
   // <picture><source srcset> (home page): the source is already in the HTML
   const source = img.parentElement?.tagName === 'PICTURE' ? img.parentElement.querySelector('source') : null;

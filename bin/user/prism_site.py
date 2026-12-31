@@ -163,6 +163,18 @@ def _json(obj):
     return json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
 
 
+_SECRET_KEY = re.compile(r'password|passwd|token|secret|credential|apikey|api_key|private_key', re.I)
+
+
+def _redact(obj):
+    """The `site` command prints the configuration for the build – keys that look like credentials stay out of it."""
+    if isinstance(obj, dict):
+        return {k: ('[redacted]' if _SECRET_KEY.search(k) else _redact(v)) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_redact(v) for v in obj]
+    return obj
+
+
 def _script_json(obj):
     """JSON inside a <script> element: no "</script>" or "<!--" possible."""
     return _json(obj).replace('<', '\\u003c')
@@ -630,7 +642,7 @@ def _main(argv):
     opts = {'base': a.base, 'data_root': a.data_root, 'www': a.www, 'include_dir': os.path.dirname(os.path.abspath(a.site)),
             'noindex': a.noindex or _bool(os.environ.get('NOINDEX')) or _bool(get(site, 'seo.noindex'))}
     if a.command == 'site':
-        print(_json(site))
+        print(_json(_redact(site)))
     elif a.command == 'page' and a.page == 'manifest.webmanifest':
         sys.stdout.write(manifest_json(site, a.base))
     elif a.command == 'page':

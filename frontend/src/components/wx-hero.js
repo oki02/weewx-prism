@@ -1,6 +1,6 @@
 // <wx-hero> – big temperature display at the top of the home page.
 import { chartButton } from '../core/icons.js';
-import { num, time } from '../core/format.js';
+import { num, time, esc } from '../core/format.js';
 import { skyFor } from '../core/sky.js';
 import { PLACE } from '../core/config.js';
 import { t } from '../core/i18n.js';
@@ -13,10 +13,10 @@ class WxHero extends HTMLElement {
   update(c) {
     const cur = c.current;
     const today = c.today.outTemp;
-    const u = c.units.temperature;
+    const u = esc(c.units.temperature);
     const { text } = skyFor(c);
     this.innerHTML = `
-      <p class="hero__place">${PLACE}</p>
+      <p class="hero__place">${esc(PLACE)}</p>
       ${chartButton('temp', t('hero.temperature'))}
       <p class="hero__temp" data-testid="outTemp">${num(cur.outTemp, 1)}<span class="hero__unit">${u}</span></p>
       <p class="hero__cond">${text} · ${t('hero.feels')} <span data-testid="appTemp">${num(cur.appTemp, 1)}</span>${u}</p>

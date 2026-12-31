@@ -30,7 +30,7 @@ const SKY = ['--sky-1', '--sky-2', '--sky-3'];
 
 export function parseThemes(css = readFileSync(TOKENS, 'utf8')) {
   const block = (sel) => {
-    const m = css.match(new RegExp(`${sel.replace(/[[\]'.]/g, '\\$&')}\\s*\\{([^}]*)\\}`));
+    const m = css.match(new RegExp(`${sel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\{([^}]*)\\}`));
     return Object.fromEntries([...(m?.[1] ?? '').matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map((x) => [x[1], x[2].trim()]));
   };
   const root = block(':root');
